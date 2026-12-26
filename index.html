@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%235c0a16%27/%3E%3Ctext x=%2750%27 y=%2762%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27%23f8e7e3%27 font-family=%27serif%27%3ELE%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/webp" href="assets/logo.webp">
 <title>Loja Exemplo — Loja e Live (demo)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -968,7 +968,7 @@ footer p{line-height:1.75}
 <body>
 
 <div id="intro" aria-label="Abertura da loja">
-  <div class="marca-generica" aria-hidden="true"><span>LE</span></div>
+  <video id="intro-video" src="assets/abertura.mp4" poster="assets/logo.webp" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="veu"></div>
   <div class="acoes">
     <div class="marca">Loja Exemplo</div>
@@ -980,7 +980,7 @@ footer p{line-height:1.75}
 
 <header>
   <div class="wrap topo">
-    <span class="logo logo-texto" aria-hidden="true">LE</span>
+    <img class="logo" src="assets/logo.webp" alt="Logo da Loja Exemplo">
     <div class="nome"><strong>LOJA EXEMPLO</strong><span>Moda feminina · loja fictícia de demonstração · @lojaexemplo</span></div>
     <nav aria-label="Áreas da loja">
       <button type="button" id="nav-loja" class="ativo">Loja</button>
@@ -1361,7 +1361,7 @@ footer p{line-height:1.75}
 
 <footer>
   <div class="wrap">
-    <span class="logo-texto rodape" aria-hidden="true">LE</span>
+    <img class="logo-texto rodape" src="assets/logo.webp" alt="Logo da Loja Exemplo" style="object-fit:cover">
     <p><strong style="color:#fff;font-family:Marcellus,serif;letter-spacing:.14em">LOJA EXEMPLO</strong><br>
     Moda feminina · Novidades toda semana<br>Rua Exemplo, 123 · Sua Cidade<br><a href="https://wa.me/5518000000000" target="_blank" rel="noopener">WhatsApp (18) 90000-0000</a> · <a href="https://instagram.com/" target="_blank" rel="noopener">@lojaexemplo</a><br>
     Loja aberta todos os dias, com live para mostrar as novidades.</p>
@@ -1641,7 +1641,7 @@ function toast(msg){
 /* ---------- abertura ----------
    O vídeo toca UMA vez: sem loop, e ao terminar a loja abre sozinha.
    O botão "Entrar na loja" continua valendo para pular a abertura. */
-var intro=$("intro"), video={pause:function(){},play:function(){return null},addEventListener:function(){},removeAttribute:function(){},style:{},paused:true,ended:false,duration:0,currentTime:0}, introFechada=false, introTimer=null;
+var intro=$("intro"), video=$("intro-video"), introFechada=false, introTimer=null;
 document.body.style.overflow="hidden";
 function fecharIntro(){
   if(introFechada) return; introFechada=true;
@@ -1653,7 +1653,8 @@ function fecharIntro(){
   setTimeout(function(){intro.style.display="none"; try{video.pause();}catch(e){}},750);
 }
 $("btn-entrar").addEventListener("click",fecharIntro);
-introTimer=setTimeout(fecharIntro,2500);
+intro.addEventListener("click",function(e){ if(e.target!==$("btn-entrar")) fecharIntro(); });
+introTimer=setTimeout(function(){ if(video.paused) fecharIntro(); },6000);
 video.addEventListener("ended",fecharIntro);
 /* Redes de segurança: em alguns celulares o evento "ended" não dispara e o
    vídeo recomeçava. Se o relógio do vídeo chegar ao fim (ou ele pausar
@@ -1672,7 +1673,7 @@ video.addEventListener("pause",function(){
    Mesmo que nenhum evento de fim chegue, a loja abre logo depois da
    duração do vídeo — nunca fica reiniciando. */
 video.addEventListener("playing",function(){
-  if(introFechada || introTimer) return;
+  if(introFechada) return; clearTimeout(introTimer); introTimer=null;
   var restante=(isFinite(video.duration) && video.duration>0)
     ? video.duration-video.currentTime : 12;
   introTimer=setTimeout(fecharIntro,Math.max(500,(restante+1.2)*1000));
