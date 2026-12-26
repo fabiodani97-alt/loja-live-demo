@@ -1,0 +1,3507 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2748%27 fill=%27%235c0a16%27/%3E%3Ctext x=%2750%27 y=%2762%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27%23f8e7e3%27 font-family=%27serif%27%3ELE%3C/text%3E%3C/svg%3E">
+<title>Loja Exemplo — Loja e Live (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Josefin+Sans:wght@300;400;500&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vinho:#6d0f1a; --vinho2:#8c1a28; --vinho-escuro:#42060e;
+  --rose:#f8e7e3; --rose2:#f1d5cf; --rose3:#e4b8b0;
+  --dourado:#b98a45; --tinta:#33161b; --suave:#7d5a60;
+  --branco:#fffaf8; --linha:#ecd8d3; --verde:#1e7a4f;
+  --sombra:0 18px 44px rgba(66,6,14,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Jost",system-ui,sans-serif;color:var(--tinta);background:var(--branco);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit}
+button{cursor:pointer;min-height:44px}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Marcellus",serif;font-weight:400;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* ---------- abertura ---------- */
+#intro{position:fixed;inset:0;z-index:90;background:#16030a;transition:opacity .7s ease}
+#intro.saiu{opacity:0;pointer-events:none}
+#intro video{width:100%;height:100%;object-fit:cover}
+#intro .veu{position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,rgba(22,3,10,.82));pointer-events:none}
+#intro .acoes{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:0 20px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#intro .marca{color:#f8e7e3;letter-spacing:.42em;text-indent:.42em;font-size:13px;text-transform:uppercase}
+#btn-entrar{background:var(--rose);color:var(--vinho-escuro);border:0;border-radius:999px;
+  padding:14px 38px;font-size:17px;font-weight:600;letter-spacing:.04em;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#btn-entrar:active{transform:scale(.98)}
+
+/* ---------- topo ---------- */
+.demo{background:var(--vinho-escuro);color:#f3d9d5;text-align:center;font-size:13.5px;padding:8px 14px;letter-spacing:.02em}
+.demo b{color:#fff;font-weight:600}
+header{position:sticky;top:0;z-index:40;background:rgba(255,250,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo{display:flex;align-items:center;gap:12px;padding:10px 0}
+.topo .logo{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 4px 14px rgba(66,6,14,.25);flex:none}
+.topo .nome{line-height:1.05;min-width:0}
+.topo .nome strong{font-family:"Marcellus",serif;font-weight:400;font-size:25px;letter-spacing:.14em;color:var(--vinho)}
+.topo .nome span{display:block;font-size:12.5px;color:var(--suave);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav{margin-left:auto;display:flex;gap:6px}
+nav button{border:1px solid transparent;background:none;border-radius:999px;padding:9px 14px;font-size:15px;color:var(--tinta);white-space:nowrap}
+nav button.ativo{background:var(--vinho);color:#fff}
+nav button:not(.ativo):hover{border-color:var(--rose3)}
+@media(max-width:560px){
+  .topo{gap:9px}.topo .logo{width:44px;height:44px}.topo .nome strong{font-size:20px}
+  .topo .nome span{display:none}
+  nav button{padding:8px 10px;font-size:14px}
+}
+
+/* ---------- live ---------- */
+.live{background:radial-gradient(120% 140% at 85% 0%,#9c2434 0%,var(--vinho) 46%,var(--vinho-escuro) 100%);color:#fdf1ee}
+.live.oculta{display:none}
+.live .wrap{padding-top:30px;padding-bottom:34px}
+.selo-live{display:inline-flex;align-items:center;gap:8px;background:#c81e2e;color:#fff;font-weight:600;
+  letter-spacing:.14em;font-size:13px;padding:7px 14px;border-radius:999px;text-transform:uppercase}
+.selo-live .ponto{width:9px;height:9px;border-radius:50%;background:#fff;animation:pulsa 1.2s infinite}
+.selo-live.desligado{background:rgba(255,255,255,.16);letter-spacing:.08em;text-transform:none;font-weight:500}
+.selo-live.desligado .ponto{animation:none;background:#e4b8b0}
+@keyframes pulsa{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+@media(prefers-reduced-motion:reduce){.selo-live .ponto{animation:none}html{scroll-behavior:auto}}
+.live h1{font-size:clamp(30px,6vw,48px);line-height:1.12;margin:16px 0 8px;max-width:15em}
+.live .sub{color:#f1d5cf;font-size:17px;max-width:34em;margin:0 0 24px;font-weight:300}
+.destaque{display:grid;grid-template-columns:1fr;gap:0;background:var(--branco);color:var(--tinta);
+  border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
+.destaque .foto{position:relative}
+.destaque .foto img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3.4}
+.destaque .tag{position:absolute;top:14px;left:14px;background:var(--vinho);color:#fff;font-size:13px;
+  font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.destaque .info{padding:22px 22px 24px}
+.destaque h2{font-size:29px;line-height:1.15}
+.destaque .desc{color:var(--suave);margin:8px 0 14px;font-size:16px}
+.preco{font-size:32px;font-weight:600;color:var(--vinho)}
+.preco small{font-size:15px;color:var(--suave);font-weight:400}
+.pix-linha{color:var(--verde);font-weight:500;margin-top:2px}
+.parcela{color:var(--suave);font-size:14.5px}
+.rotulo{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);margin:18px 0 8px}
+.tamanhos{display:flex;gap:8px;flex-wrap:wrap}
+.tamanhos button{min-width:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--rose3);
+  background:#fff;font-size:16px;font-weight:500}
+.tamanhos button.sel{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.tamanhos button:disabled{opacity:1;background:#f6e9e5;color:#7d4a52;border-color:#dfc2ba;cursor:not-allowed}
+.tamanhos button:disabled small{color:#b3261e}
+.estoque{margin-top:12px;font-size:14.5px;color:var(--vinho2);font-weight:500}
+.acoes-compra{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn-comprar{flex:1 1 190px;background:var(--vinho);color:#fff;border:0;border-radius:14px;
+  padding:15px 20px;font-size:17px;font-weight:600;letter-spacing:.02em}
+.btn-comprar:hover{background:var(--vinho2)}
+.btn-reservar{flex:1 1 150px;background:#fff;color:var(--vinho);border:1.5px solid var(--vinho);
+  border-radius:14px;padding:15px 18px;font-size:16px;font-weight:600}
+.btn-reservar:hover{background:var(--rose)}
+@media(min-width:760px){
+  .destaque{grid-template-columns:1.05fr 1fr}
+  .destaque .foto img{aspect-ratio:auto;position:absolute;inset:0}
+  .destaque .info{padding:34px 36px 36px}
+}
+
+/* ---------- catálogo ---------- */
+section.bloco{padding:44px 0 8px}
+.bloco h2{font-size:clamp(26px,4.5vw,36px);color:var(--vinho)}
+.bloco .linha-sub{color:var(--suave);margin:6px 0 0;font-size:16.5px;max-width:40em}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 20px}
+.filtros button{border:1.5px solid var(--rose3);background:#fff;border-radius:999px;padding:9px 18px;font-size:15px}
+.filtros button.ativo{background:var(--vinho);border-color:var(--vinho);color:#fff;font-weight:600}
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:760px){.grade{grid-template-columns:repeat(4,1fr);gap:20px}}
+.card{background:#fff;border:1px solid var(--linha);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .foto{position:relative}
+.card .foto img{width:100%;aspect-ratio:3/3.7;object-fit:cover}
+.card .badge{position:absolute;top:10px;left:10px;background:rgba(66,6,14,.86);color:#f8e7e3;
+  font-size:12px;font-weight:600;letter-spacing:.08em;padding:5px 10px;border-radius:999px;text-transform:uppercase}
+.card .badge.live-badge{background:#c81e2e;color:#fff}
+.card .corpo{padding:14px 14px 16px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:18px;line-height:1.25}
+.card .preco{font-size:21px;margin-top:6px}
+.card .pix-linha{font-size:13.5px}
+.card .parcela{font-size:13px}
+.card .tamanhos{margin-top:12px;gap:6px}
+.card .tamanhos button{min-width:40px;min-height:40px;padding:7px 10px;font-size:14.5px;border-radius:10px}
+.card .acoes-compra{margin-top:auto;padding-top:14px;flex-direction:column;gap:8px}
+.card .btn-comprar,.card .btn-reservar{flex:none;width:100%;padding:12px 14px;font-size:15.5px;border-radius:12px}
+
+/* ---------- como funciona ---------- */
+.como{background:var(--rose);margin-top:52px;padding:46px 0 50px}
+.passos{display:grid;gap:26px;margin-top:28px}
+@media(min-width:760px){.passos{grid-template-columns:repeat(3,1fr)}}
+.passo .num{font-family:"Marcellus",serif;font-size:44px;color:var(--dourado);line-height:1}
+.passo h3{font-size:21px;margin:10px 0 6px;color:var(--vinho)}
+.passo p{margin:0;color:#5d3a40;font-size:16px;line-height:1.55}
+.nota-pagamento{margin-top:30px;background:#fff;border:1px solid var(--rose2);border-radius:16px;padding:18px 20px;font-size:16px;line-height:1.55}
+.nota-pagamento b{color:var(--vinho)}
+
+footer{background:var(--vinho-escuro);color:#e9c9c3;padding:38px 0 calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));margin-top:0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+footer img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+footer p{margin:0;font-size:15px;line-height:1.6}
+footer .rever{margin-left:auto;background:none;border:1.5px solid #a35a64;color:#f8e7e3;border-radius:999px;padding:10px 20px;font-size:15px}
+
+/* ---------- painel ---------- */
+#painel{display:none;padding:36px 0 60px}
+body.modo-painel #painel{display:block}
+body.modo-painel #loja{display:none}
+.painel-topo{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.painel-topo h2{font-size:32px;color:var(--vinho)}
+.painel-topo p{color:var(--suave);margin:4px 0 0}
+/* Cards por assunto: Live, Pedidos, Produtos e Configurações da loja.
+   Fechados, mostram só o título e um resumo curto — a tela não fica
+   infinita. Tocando no cabeçalho, o card abre e mostra as informações
+   e os botões (que abrem modal); tocando de novo, fecha. */
+.painel-cards{display:grid;gap:14px;margin-top:24px}
+.painel-card{background:#fff;border:1px solid var(--linha);border-radius:22px;
+  overflow:hidden;box-shadow:0 10px 30px rgba(66,6,14,.07)}
+.painel-card-toggle{width:100%;display:flex;align-items:center;gap:14px;background:none;
+  border:0;text-align:left;padding:18px 20px;min-height:80px;color:inherit;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.painel-card-toggle:hover{background:#fff5f2}
+.painel-card-toggle:active{background:var(--rose)}
+.painel-card-toggle:focus-visible{outline:2px solid var(--vinho2);outline-offset:-2px}
+.painel-card-icone{flex:none;width:48px;height:48px;border-radius:50%;background:var(--rose);
+  color:var(--vinho);display:flex;align-items:center;justify-content:center}
+.painel-card-titulo{flex:1;min-width:0}
+.painel-card-nome{display:block;font-family:"Marcellus",serif;font-size:25px;color:var(--vinho);line-height:1.1}
+.painel-card-resumo{display:block;color:var(--suave);margin-top:3px;font-size:14.5px;line-height:1.4}
+.painel-card-resumo.live-ligada{color:#b3261e;font-weight:600}
+.painel-card-toggle .pill-novos{margin-left:0;flex:none}
+.painel-card-seta{flex:none;width:38px;height:38px;border-radius:50%;background:var(--rose);
+  color:var(--vinho);display:flex;align-items:center;justify-content:center;
+  transition:transform .25s ease}
+.painel-card.aberto .painel-card-seta{transform:rotate(180deg)}
+.painel-card-corpo{padding:18px 22px 22px;border-top:1px solid var(--linha);
+  animation:abre-card .25s ease}
+.painel-card-corpo[hidden]{display:none}
+@keyframes abre-card{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .painel-card-corpo{animation:none}
+  .painel-card-seta{transition:none}
+}
+.painel-card-corpo>.subsec:first-child{margin-top:2px}
+.painel .subsec{font-family:"Marcellus",serif;font-weight:400;font-size:20px;color:var(--vinho);
+  margin:26px 0 6px}
+.painel .subsec:first-of-type{margin-top:22px}
+.painel .ajuda{color:var(--suave);margin:0 0 14px;font-size:15.5px;line-height:1.55}
+/* Botão padrão do painel: todos da mesma cor (vinho), mesmo tamanho e
+   mesmo formato. O secundário é só o contorno, na mesma cor. */
+.btn-painel{width:100%;background:var(--vinho);color:#fff;border:2px solid var(--vinho);
+  border-radius:16px;padding:16px 20px;font-size:17px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+.btn-painel:hover{background:var(--vinho2);border-color:var(--vinho2)}
+.btn-painel:active{transform:scale(.99)}
+.btn-painel-sec{background:#fff;color:var(--vinho)}
+.btn-painel-sec:hover{background:var(--rose);border-color:var(--vinho)}
+.interruptor{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:var(--rose);border-radius:16px;padding:10px 10px 10px 18px;font-weight:600;font-size:16.5px}
+.estado-live-wrap{display:flex;align-items:center;gap:9px;color:var(--vinho)}
+.ponto-live{flex:none;width:11px;height:11px;border-radius:50%;background:var(--rose3)}
+.interruptor:has(#btn-live.ligado) .ponto-live{background:#c81e2e;animation:pulsa 1.2s infinite}
+.interruptor button{border:0;border-radius:12px;padding:12px 22px;font-weight:700;font-size:15.5px;
+  background:var(--vinho);color:#fff;white-space:nowrap}
+.interruptor button:hover{background:var(--vinho2)}
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 4px}
+.numero{background:var(--rose);border-radius:16px;padding:16px}
+.numero b{display:block;font-size:26px;color:var(--vinho);font-weight:600;line-height:1.1}
+.numero span{font-size:13.5px;color:var(--suave)}
+@media(max-width:560px){
+  .painel-card{border-radius:20px}
+  .painel-card-toggle{padding:15px 16px;gap:12px;min-height:72px}
+  .painel-card-icone{width:42px;height:42px}
+  .painel-card-nome{font-size:22px}
+  .painel-card-resumo{font-size:13.5px}
+  .painel-card-seta{width:34px;height:34px}
+  .painel-card-corpo{padding:16px 16px 18px}
+  .numero b{font-size:20px}.numero{padding:12px}
+  .interruptor{padding-left:14px;font-size:15.5px}
+  .interruptor button{padding:12px 16px}
+}
+/* Busca da peça da live: com milhares de produtos não dá para listar
+   tudo — a lojista digita nome ou código e só os resultados aparecem.
+   A peça que está na live agora fica sempre visível acima da busca. */
+.peca-atual{display:flex;gap:14px;align-items:center;background:var(--rose);
+  border:2px solid var(--vinho);border-radius:16px;padding:12px 16px 12px 12px;margin-bottom:18px}
+.peca-atual img{width:56px;height:70px;object-fit:cover;border-radius:10px;flex:none}
+.peca-atual .info{min-width:0;line-height:1.35}
+.peca-atual .selo{display:block;color:var(--vinho2);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.peca-atual .nome{display:block;font-size:18px;font-weight:600;color:var(--tinta)}
+.peca-atual small{display:block;color:var(--suave);font-size:13.5px}
+.peca-atual.desligada{border-color:var(--linha);background:var(--branco)}
+.peca-atual.desligada .selo{color:var(--suave)}
+.busca-live{position:relative}
+.busca-live .lupa{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--suave);pointer-events:none;display:flex}
+.busca-live input{width:100%;padding:15px 52px 15px 48px;border:1.5px solid var(--rose3);
+  border-radius:14px;background:#fff;font-size:17px;min-height:56px;color:var(--tinta)}
+.busca-live input:focus{outline:2px solid var(--vinho2);outline-offset:1px;border-color:transparent}
+.busca-live .limpar{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;border:0;border-radius:50%;background:var(--rose);color:var(--vinho);font-size:17px}
+.busca-live .limpar[hidden]{display:none}
+.busca-status{color:var(--suave);font-size:14.5px;margin:10px 2px 0;line-height:1.45}
+.busca-status b{color:var(--vinho)}
+.escolha{display:grid;grid-template-columns:1fr;gap:12px}
+.escolha:not(:empty){margin-top:14px}
+@media(min-width:760px){.escolha{grid-template-columns:repeat(2,1fr)}}
+.escolha button{display:flex;gap:10px;align-items:center;text-align:left;background:var(--branco);
+  border:2px solid var(--linha);border-radius:16px;padding:10px;font-size:15px;line-height:1.3}
+.escolha button img{width:52px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.escolha button small{display:block;color:var(--suave);font-size:13px}
+.escolha button.sel{border-color:var(--vinho);background:var(--rose)}
+.escolha button .na-live{display:none;color:var(--vinho2);font-weight:700;font-size:12px;letter-spacing:.1em}
+.escolha button.sel .na-live{display:block}
+#btn-simular{margin-top:14px}
+/* aviso de pedido novo */
+nav button{position:relative}
+.selo-novos{position:absolute;top:-7px;right:-4px;background:#c81e2e;color:#fff;font-size:12px;
+  font-weight:700;min-width:22px;height:22px;line-height:22px;text-align:center;border-radius:999px;
+  padding:0 6px;box-shadow:0 4px 10px rgba(200,30,46,.45);animation:pulsa 1.2s infinite}
+.selo-novos[hidden]{display:none}
+.aviso-pedidos{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:22px 0 0;
+  background:linear-gradient(120deg,var(--vinho2),var(--vinho-escuro));color:#fff;border-radius:18px;
+  padding:16px 18px;box-shadow:0 14px 34px rgba(109,15,26,.35)}
+.aviso-pedidos[hidden]{display:none}
+.aviso-pedidos .sino{flex:none;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);
+  display:flex;align-items:center;justify-content:center;animation:balanca 1.1s ease-in-out infinite;transform-origin:top center}
+@keyframes balanca{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}45%{transform:rotate(-11deg)}70%{transform:rotate(6deg)}}
+.aviso-pedidos .aviso-texto{flex:1 1 220px;line-height:1.4}
+.aviso-pedidos .aviso-texto b{display:block;font-size:19px}
+.aviso-pedidos .aviso-texto span{font-size:14.5px;color:#f8dcd8}
+.aviso-pedidos button{background:#fff;color:var(--vinho);border:0;border-radius:14px;
+  padding:13px 18px;font-weight:700;font-size:15px}
+.pill-novos{display:inline-block;vertical-align:middle;margin-left:8px;background:#c81e2e;color:#fff;
+  font-family:"Jost",sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;
+  padding:4px 12px;border-radius:999px;animation:pulsa 1.2s infinite}
+.pill-novos[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){
+  .selo-novos,.pill-novos,.aviso-pedidos .sino,.tag-novo,.pedido.novo,.ponto-live{animation:none}
+}
+.pedidos{display:grid;gap:12px}
+.pedido{background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:16px 18px;
+  display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:start}
+.pedido.novo{border:2px solid #c81e2e;background:#fdf0ee;animation:novo-pulsa 1.6s ease-in-out infinite alternate}
+@keyframes novo-pulsa{from{box-shadow:0 0 0 0 rgba(200,30,46,.0)}to{box-shadow:0 10px 30px rgba(200,30,46,.28)}}
+.pedido img{width:54px;height:66px;object-fit:cover;border-radius:10px}
+.pedido .quem{line-height:1.4;min-width:0}
+.pedido .quem>b{font-size:17px}
+.pedido .quem .meta{display:block;color:var(--suave);font-size:14px;margin-top:2px}
+.tag-novo{display:inline-block;vertical-align:middle;margin-left:8px;background:#c81e2e;color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;animation:pulsa 1.2s infinite}
+.detalhes{display:grid;gap:3px;margin-top:9px;font-size:14.5px;color:#5d3a40;line-height:1.45}
+.detalhes b{color:var(--tinta);font-weight:600}
+.detalhes .zap{color:var(--verde);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pedido .lado{display:flex;flex-direction:column;align-items:flex-end;gap:9px}
+.pedido .lado .rotulo-valor{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-bottom:-6px}
+.btn-visto{background:var(--vinho);color:#fff;border:0;border-radius:12px;padding:11px 18px;
+  font-weight:700;font-size:15px;white-space:nowrap}
+.btn-visto:hover{background:var(--vinho2)}
+@media(max-width:560px){
+  .pedido{grid-template-columns:54px minmax(0,1fr)}
+  .pedido .lado{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .pedido .lado .rotulo-valor{display:none}
+  .pedido .lado .valor{margin-left:auto}
+  .aviso-pedidos button{width:100%}
+}
+.estado{font-size:13px;font-weight:700;letter-spacing:.06em;padding:6px 12px;border-radius:999px;text-transform:uppercase}
+.estado.pago{background:#e2f2e8;color:var(--verde)}
+.estado.reserva{background:#fdf0d8;color:#92600a}
+.estado.expirada{background:#f0e4e1;color:var(--suave)}
+.pedido .valor{font-weight:600;color:var(--vinho);font-size:17px}
+.vazio{color:var(--suave);background:var(--branco);border:1px dashed var(--rose3);border-radius:16px;padding:22px;text-align:center}
+/* compras a entregar */
+.pill-espera{display:inline-block;vertical-align:middle;margin-left:8px;background:var(--rose);
+  color:var(--vinho);font-family:"Jost",sans-serif;font-size:13px;font-weight:700;
+  padding:4px 12px;border-radius:999px}
+.pill-espera[hidden]{display:none}
+.entregas-grupos{display:grid;gap:22px}
+@media(min-width:860px){.entregas-grupos{grid-template-columns:1fr 1fr;align-items:start}}
+.grupo-entrega h4{font-family:"Marcellus",serif;font-weight:400;font-size:20px;color:var(--vinho);margin:0 0 12px}
+.grupo-entrega h4 .conta{display:inline-block;vertical-align:middle;margin-left:7px;background:var(--vinho);
+  color:#fff;font-family:"Jost",sans-serif;font-size:13px;font-weight:700;min-width:24px;height:24px;
+  line-height:24px;text-align:center;border-radius:999px;padding:0 7px}
+.grupo-entrega .pedidos{gap:10px}
+.endereco-box{background:var(--rose);border-radius:12px;padding:10px 13px;margin-top:9px;
+  font-size:15px;line-height:1.5;color:#5d3a40}
+.endereco-box b{color:var(--vinho)}
+.acoes-entrega{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn-entregue{flex:1 1 170px;background:var(--vinho);color:#fff;border:0;border-radius:14px;
+  padding:13px 16px;font-weight:700;font-size:15.5px}
+.btn-entregue:hover{background:var(--vinho2)}
+.btn-visto-sec{flex:1 1 150px;background:#fff;color:var(--vinho);border:1.5px solid var(--vinho);
+  border-radius:14px;padding:12px 16px;font-weight:700;font-size:15px}
+.btn-visto-sec:hover{background:var(--rose)}
+.codigo{color:var(--suave);font-size:13.5px;margin-top:3px;letter-spacing:.04em}
+.destaque .codigo{font-size:14.5px;margin:-8px 0 12px}
+
+/* ---------- cadastro de peça ---------- */
+.cadastro{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:20px}
+.foto-campo{display:block;position:relative;border:2px dashed var(--rose3);background:var(--rose);border-radius:16px;
+  overflow:hidden;cursor:pointer;text-align:center}
+.foto-campo:focus-within{outline:2px solid var(--vinho2);outline-offset:2px}
+.foto-campo input{position:absolute;opacity:0;width:1px;height:1px}
+.foto-campo .sem-foto{display:block;padding:30px 18px;color:var(--vinho)}
+.foto-campo .sem-foto svg{display:block;margin:0 auto 10px}
+.foto-campo .sem-foto b{display:block;font-size:17px}
+.foto-campo .sem-foto span{display:block;color:var(--suave);font-size:14px;margin-top:3px}
+.foto-campo img{width:100%;height:250px;object-fit:cover}
+.foto-campo img[hidden]{display:none}
+.foto-campo .trocar{display:none;background:var(--vinho);color:#fff;font-weight:600;padding:11px;font-size:15px}
+.foto-campo.com-foto .sem-foto{display:none}
+.foto-campo.com-foto .trocar{display:block}
+.cadastro .dupla{margin-top:0}
+.cadastro .campo{margin-top:14px}
+.tamanhos-cadastro{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.tamanhos-cadastro button{min-width:50px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--rose3);
+  background:#fff;font-size:16px;font-weight:500}
+.tamanhos-cadastro button.sel{background:var(--vinho);border-color:var(--vinho);color:#fff}
+.btn-adicionar{width:100%;margin-top:20px;background:var(--vinho);color:#fff;border:0;border-radius:14px;
+  padding:16px;font-size:17px;font-weight:600}
+.btn-adicionar:hover{background:var(--vinho2)}
+.btn-adicionar:active{transform:scale(.99)}
+/* Regra do painel: tudo entra como botão que abre modal — nada de
+   formulário aberto ocupando a página. Embaixo do botão fica só o
+   resumo de como a regra está agora. */
+.resumo-atual{margin:9px 4px 0;color:var(--suave);font-size:15px;line-height:1.5}
+.resumo-atual b{color:var(--vinho)}
+/* lista de peças no card Produtos */
+.lista-produtos{display:grid;gap:10px}
+@media(min-width:760px){.lista-produtos{grid-template-columns:1fr 1fr}}
+.produto-linha{display:flex;gap:12px;align-items:center;background:var(--branco);
+  border:1px solid var(--linha);border-radius:16px;padding:10px 14px 10px 10px}
+.produto-linha img{width:52px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.produto-linha .info{min-width:0;line-height:1.35}
+.produto-linha .info b{font-size:16px;display:block}
+.produto-linha .info small{display:block;color:var(--suave);font-size:13.5px}
+.produto-linha .info .estoque-linha{color:var(--vinho2);font-weight:500}
+.produto-linha .preco-linha{margin-left:auto;text-align:right;flex:none}
+.produto-linha .preco-linha b{color:var(--vinho);font-size:17px;display:block}
+.produto-linha .selo-peca{display:inline-block;margin-top:4px;background:var(--rose);color:var(--vinho);
+  font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px}
+.produto-linha .selo-peca.esgotada{background:#f0e4e1;color:var(--suave)}
+
+/* ---------- configuração de parcelamento ---------- */
+.config-parcelas{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:6px 20px 20px}
+.config-parcelas .grade-config{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.config-parcelas .campo input{text-align:center;font-size:19px;font-weight:600;color:var(--vinho)}
+.config-parcelas .campo small{display:block;color:var(--suave);font-size:13.5px;margin-top:6px;line-height:1.45}
+.previa-parcelas{background:var(--rose);border-radius:14px;padding:14px 16px;margin-top:18px;
+  font-size:15.5px;line-height:1.6;color:#5d3a40}
+.previa-parcelas b{color:var(--vinho)}
+.resumo-parcelas{background:var(--rose);border-radius:14px;padding:13px 16px;margin-top:14px;
+  font-size:15.5px;line-height:1.55;color:#5d3a40}
+.resumo-parcelas b{color:var(--vinho);font-size:16.5px}
+.resumo-parcelas .sem-juros{color:var(--verde)}
+
+/* ---------- modais do painel (nova peça, parcelamento) ---------- */
+.modal-fundo{position:fixed;inset:0;z-index:70;background:rgba(40,4,10,.58);
+  display:flex;align-items:flex-end;justify-content:center}
+.modal-fundo[hidden]{display:none}
+.modal-caixa{background:var(--branco);width:100%;max-height:94dvh;overflow-y:auto;
+  border-radius:24px 24px 0 0;animation:sobe-modal .32s ease;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@keyframes sobe-modal{from{transform:translateY(36px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.modal-caixa{animation:none}}
+@media(min-width:760px){
+  .modal-fundo{align-items:center;padding:24px}
+  .modal-caixa{max-width:560px;border-radius:24px;max-height:92dvh}
+}
+.modal-topo{position:sticky;top:0;background:var(--branco);z-index:2;display:flex;gap:12px;
+  align-items:flex-start;padding:20px 22px 14px;border-bottom:1px solid var(--linha)}
+.modal-topo h3{font-size:25px;color:var(--vinho);line-height:1.15}
+.modal-topo p{color:var(--suave);margin:4px 0 0;font-size:15px;line-height:1.45}
+.modal-topo .fechar{margin-left:auto}
+#modal-peca .cadastro{border:0;border-radius:0;padding:20px 22px 26px}
+#modal-parcelas .config-parcelas{border:0;border-radius:0;padding:4px 22px 26px}
+#modal-cupom .config-parcelas,#modal-entrega .config-parcelas{border:0;border-radius:0;padding:4px 22px 26px}
+.relatorio-corpo{padding:20px 22px 26px}
+
+/* ---------- sacola, estoque por tamanho, cupom, relatório ---------- */
+.tamanhos button small{display:block;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;margin-top:1px}
+.card .badge.esgotado-badge{background:rgba(51,22,27,.88);color:#f1d5cf}
+.estoque-detalhe{margin:-4px 0 0;font-size:14px;color:var(--suave)}
+.estoque-card{margin-top:8px;font-size:13px;color:var(--vinho2);font-weight:600}
+.btn-sacola-add{flex:1 1 170px;background:var(--rose);color:var(--vinho);border:1.5px solid var(--rose3);
+  border-radius:14px;padding:15px 18px;font-size:16px;font-weight:700}
+.btn-sacola-add:hover{background:var(--rose2)}
+.btn-comprar:disabled,.btn-reservar:disabled,.btn-sacola-add:disabled{opacity:.45;cursor:not-allowed}
+.card .linha-acoes{display:flex;gap:8px}
+.card .linha-acoes button{flex:1;padding:11px 6px;font-size:14.5px;border-radius:12px}
+/* Anúncio do cupom da loja: fica no topo da loja, visível a qualquer
+   hora — com a live ligada ou desligada. Só aparece com cupom ativo. */
+.cupom-loja{background:var(--rose);border-bottom:1.5px dashed var(--rose3);color:var(--vinho-escuro)}
+.cupom-loja[hidden]{display:none}
+.cupom-loja .wrap{display:flex;align-items:center;justify-content:center;gap:10px 14px;
+  flex-wrap:wrap;padding-top:12px;padding-bottom:12px;text-align:center;font-size:15.5px;line-height:1.45}
+.cupom-loja .codigo-cupom{letter-spacing:.08em;color:var(--vinho);background:#fff;
+  border:1.5px dashed var(--vinho2);border-radius:999px;padding:3px 13px;white-space:nowrap}
+.cupom-loja button{background:#fff;color:var(--vinho);border:1.5px solid var(--vinho);
+  border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;min-height:40px}
+.cupom-loja button:hover{background:var(--vinho);color:#fff}
+/* Texto pronto para a lojista copiar e postar no story (modal do cupom) */
+.divulgacao-story{background:var(--rose);border:1.5px dashed var(--rose3);border-radius:16px;
+  padding:16px;margin-top:18px}
+.divulgacao-story .rotulo{margin-top:0}
+.divulgacao-story p{margin:0 0 14px;font-size:17.5px;line-height:1.5;font-weight:600;color:var(--vinho-escuro)}
+.btn-copiar-story{width:100%;background:var(--vinho);color:#fff;border:0;border-radius:14px;
+  padding:14px 18px;font-size:16px;font-weight:700}
+.btn-copiar-story:hover{background:var(--vinho2)}
+.btn-copiar-story:disabled{opacity:.45;cursor:not-allowed}
+.divulgacao-story small{display:block;color:var(--suave);font-size:13.5px;line-height:1.5;margin-top:10px}
+#barra-sacola{position:fixed;left:50%;transform:translateX(-50%);z-index:55;
+  bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:min(540px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;
+  background:var(--vinho-escuro);color:#fdf1ee;border-radius:18px;padding:12px 12px 12px 20px;
+  box-shadow:0 18px 44px rgba(66,6,14,.42);font-size:16px}
+#barra-sacola[hidden]{display:none}
+#barra-sacola span{flex:1;line-height:1.3}
+#barra-sacola button{background:var(--rose);color:var(--vinho-escuro);border:0;border-radius:12px;
+  padding:13px 20px;font-weight:700;font-size:16px;white-space:nowrap}
+body.com-sacola{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.item-sacola{display:grid;grid-template-columns:60px minmax(0,1fr);gap:13px;background:#fff;
+  border:1px solid var(--linha);border-radius:16px;padding:12px;margin-bottom:12px}
+.item-sacola img{width:60px;height:76px;object-fit:cover;border-radius:11px}
+.item-sacola b{font-size:16.5px;line-height:1.3;display:block}
+.item-sacola .unit{color:var(--suave);font-size:14px}
+.item-sacola .linha-controles{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+.item-sacola select{padding:9px 10px;border:1.5px solid var(--rose3);border-radius:10px;background:#fff;font-size:15px;min-height:44px}
+.item-sacola .qtd{margin-top:0;gap:9px}
+.item-sacola .qtd button{width:40px;height:40px;border-radius:10px}
+.item-sacola .qtd button:disabled{opacity:.4}
+.item-sacola .remover{background:none;border:0;color:#b3261e;font-weight:600;font-size:14.5px;padding:8px 4px}
+.item-sacola .total-item{margin-left:auto;font-weight:700;color:var(--vinho);font-size:17px}
+.item-sacola .aviso-item{grid-column:1/-1;color:#b3261e;font-size:14px;font-weight:600}
+.itens-checkout{display:grid;gap:10px}
+.itens-checkout .resumo img{width:52px;height:66px}
+.itens-checkout .resumo b{font-size:15.5px}
+.btn-editar-sacola{width:100%;margin-top:12px;background:#fff;color:var(--vinho);
+  border:1.5px solid var(--vinho);border-radius:12px;padding:12px;font-weight:700;font-size:15px}
+.cupom-box{margin-top:18px;background:#fff;border:1px dashed var(--rose3);border-radius:16px;padding:14px 16px 16px}
+.cupom-box .rotulo{margin-top:0}
+.cupom-linha{display:flex;gap:9px}
+.cupom-linha input{flex:1;min-width:0;padding:12px 14px;border:1.5px solid var(--rose3);
+  border-radius:12px;font-size:16px;text-transform:uppercase;min-height:50px;background:#fff}
+.cupom-linha button{background:var(--vinho);color:#fff;border:0;border-radius:12px;
+  padding:12px 20px;font-weight:700;font-size:15.5px}
+.cupom-aplicado{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--verde);font-weight:600;font-size:15.5px}
+.cupom-aplicado button{background:none;border:0;color:#b3261e;font-weight:700;font-size:14.5px;padding:8px 2px}
+.cupom-erro{color:#b3261e;font-size:14px;font-weight:500;margin-top:8px;min-height:18px}
+.totais .falta-gratis{color:var(--verde);font-size:14.5px;font-weight:600;padding-top:6px}
+.liga-desliga{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.liga-desliga button{border:1.5px solid var(--rose3);background:#fff;border-radius:14px;
+  padding:14px 10px;font-size:16px;font-weight:600;color:var(--suave)}
+.liga-desliga button.sel{border-color:var(--vinho);background:var(--rose);color:var(--vinho)}
+.estoque-cadastro{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:8px}
+.estoque-campo{display:block;background:var(--rose);border-radius:14px;padding:10px 12px}
+.estoque-campo span{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--vinho);margin-bottom:6px}
+.estoque-campo input{width:100%;padding:10px;border:1.5px solid var(--rose3);border-radius:10px;
+  background:#fff;font-size:17px;font-weight:600;text-align:center;color:var(--vinho);min-height:48px}
+.relatorio-numeros{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.relatorio-numeros .numero b{font-size:24px}
+.relatorio-linhas{margin-top:18px;border-top:1px dashed var(--rose3);padding-top:12px;font-size:16px}
+.relatorio-linhas div{display:flex;justify-content:space-between;gap:14px;padding:5px 0;color:#5d3a40}
+.relatorio-linhas b{color:var(--vinho);white-space:nowrap}
+.relatorio-nota{color:var(--suave);font-size:14px;line-height:1.55;margin-top:16px}
+
+/* ---------- gaveta / checkout ---------- */
+#fundo{position:fixed;inset:0;background:rgba(40,4,10,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .3s}
+#fundo.aberto{opacity:1;pointer-events:auto}
+#gaveta{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--branco);
+  border-radius:24px 24px 0 0;max-height:92dvh;overflow-y:auto;transform:translateY(105%);
+  transition:transform .35s ease;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+#gaveta.aberta{transform:none}
+@media(min-width:760px){
+  #gaveta{left:auto;width:480px;top:0;bottom:0;border-radius:0;max-height:none;transform:translateX(105%)}
+  #gaveta.aberta{transform:none}
+}
+.gaveta-topo{position:sticky;top:0;background:var(--branco);display:flex;align-items:center;gap:12px;
+  padding:18px 22px 12px;border-bottom:1px solid var(--linha);z-index:2}
+.gaveta-topo h2{font-size:24px;color:var(--vinho);flex:1}
+.fechar{background:var(--rose);border:0;width:44px;height:44px;border-radius:50%;font-size:20px;color:var(--vinho);flex:none}
+.gaveta-corpo{padding:20px 22px 30px}
+.resumo{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:16px;padding:12px}
+.resumo img{width:64px;height:80px;object-fit:cover;border-radius:12px}
+.resumo b{font-size:17px;line-height:1.3;display:block}
+.resumo span{color:var(--suave);font-size:14px}
+.resumo .preco{margin-left:auto;font-size:21px;white-space:nowrap}
+.qtd{display:flex;align-items:center;gap:14px;margin-top:16px}
+.qtd button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--rose3);background:#fff;font-size:20px}
+.qtd b{font-size:18px;min-width:24px;text-align:center}
+.campo{margin-top:16px}
+.campo label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.campo input,.campo select{width:100%;padding:13px 14px;border:1.5px solid var(--rose3);border-radius:12px;background:#fff;font-size:16px;min-height:50px}
+.campo input:focus,.campo select:focus{outline:2px solid var(--vinho2);outline-offset:1px;border-color:transparent}
+.campo input.invalido{border-color:#b3261e;background:#fdf0ee}
+.campo .obrigatorio{color:#b3261e;font-weight:700}
+.dados-cliente{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:4px 16px 18px;margin-top:20px}
+.dados-cliente .rotulo{margin-top:14px}
+.dados-cliente .sem-login{color:var(--suave);font-size:14.5px;line-height:1.5;margin:-2px 0 2px}
+.dados-cliente .sem-login b{color:var(--vinho)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.entrega{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.entrega button{border:1.5px solid var(--rose3);background:#fff;border-radius:14px;padding:13px 10px;font-size:15px;line-height:1.35}
+.entrega button small{display:block;color:var(--suave);font-size:13px}
+.entrega button.sel{border-color:var(--vinho);background:var(--rose);font-weight:600}
+.pagamento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pagamento button{border:1.5px solid var(--rose3);background:#fff;border-radius:14px;padding:14px 10px;font-size:16px;font-weight:600;line-height:1.3}
+.pagamento button small{display:block;font-weight:400;color:var(--suave);font-size:13px}
+.pagamento button.sel{border-color:var(--vinho);background:var(--rose)}
+.pix-caixa{text-align:center;background:#fff;border:1px solid var(--linha);border-radius:16px;padding:20px;margin-top:16px}
+#qr{width:168px;height:168px;margin:0 auto 14px;display:grid;grid-template-columns:repeat(21,1fr);gap:0;background:#fff;padding:8px;border:1px solid var(--linha);border-radius:10px}
+#qr i{background:#fff}
+#qr i.on{background:#241014}
+.codigo-pix{word-break:break-all;background:var(--rose);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#5d3a40;text-align:left}
+.btn-copiar{margin-top:10px;background:#fff;border:1.5px solid var(--vinho);color:var(--vinho);
+  border-radius:12px;padding:11px 22px;font-weight:600}
+.totais{margin-top:20px;border-top:1px dashed var(--rose3);padding-top:14px;font-size:16px}
+.totais div{display:flex;justify-content:space-between;padding:3px 0;color:#5d3a40}
+.totais .total{font-size:20px;font-weight:700;color:var(--vinho);padding-top:8px}
+.btn-confirmar{width:100%;margin-top:18px;background:var(--vinho);color:#fff;border:0;border-radius:14px;
+  padding:16px;font-size:17px;font-weight:600}
+.btn-confirmar:disabled{opacity:.55}
+.aviso-demo{background:#fdf0d8;color:#7a5206;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:16px;line-height:1.5}
+.erro{color:#b3261e;font-size:14px;margin-top:10px;min-height:20px;font-weight:500}
+.sucesso{text-align:center;padding:8px 0 4px}
+.sucesso .circulo{width:78px;height:78px;border-radius:50%;background:#e2f2e8;color:var(--verde);
+  font-size:38px;display:flex;align-items:center;justify-content:center;margin:6px auto 16px}
+.sucesso h3{font-size:26px;color:var(--vinho)}
+.sucesso p{color:#5d3a40;line-height:1.6;font-size:16px}
+.contagem{font-size:40px;font-weight:600;color:var(--vinho);letter-spacing:.06em;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--vinho-escuro);color:#fdf1ee;
+  padding:10px 16px;border-radius:14px;z-index:80;font-size:14px;line-height:1.4;
+  transition:transform .3s ease,opacity .3s ease;width:max-content;max-width:min(400px,calc(100vw - 32px));
+  text-align:center;box-shadow:var(--sombra)}
+#toast.mostra{transform:translate(-50%,0);opacity:1}
+
+/* ============================================================
+   TELA LARGA (tablet e computador)
+   Tudo daqui para baixo só vale a partir de 760px — o celular
+   continua exatamente como estava. No computador a loja ganha
+   respiro: vitrine bem distribuída, live em evidência, painel
+   com os 4 cards lado a lado, modais centralizados e proporcionais
+   e o vídeo de abertura enquadrado sem cortar a modelo.
+   ============================================================ */
+
+/* Tablet (760–1023px): 4 colunas apertavam os cards; 3 respiram. */
+@media(min-width:760px) and (max-width:1023px){
+  .grade{grid-template-columns:repeat(3,1fr);gap:18px}
+  .destaque .info{padding:30px 30px 32px}
+}
+
+/* Abertura enquadrada: o vídeo é quadrado (720×720). Em tela larga,
+   em vez de esticar e cortar a modelo, ele aparece inteiro num quadro
+   central com sombra, sobre a própria foto da passarela desfocada —
+   sem barras pretas. Marca e botão ficam dentro do quadro. */
+@media(min-width:760px){
+  #intro{--quadro:min(92dvh,calc(100vw - 48px));overflow:hidden;
+    background:radial-gradient(120% 120% at 50% 0%,#5c0a16 0%,#2a040c 55%,#16030a 100%)}
+  #intro::before{content:"";position:absolute;inset:-48px;z-index:0;
+    background:url() center/cover no-repeat;
+    filter:blur(44px) saturate(1.25) brightness(.62);opacity:.75}
+  #intro video{position:absolute;z-index:1;left:50%;top:50%;
+    width:var(--quadro);height:var(--quadro);object-fit:cover;
+    transform:translate(-50%,-50%);border-radius:26px;
+    box-shadow:0 34px 90px rgba(0,0,0,.62),0 0 0 1px rgba(248,231,227,.22)}
+  #intro .veu{z-index:2;left:50%;right:auto;width:var(--quadro);
+    height:calc(var(--quadro)*.4);transform:translateX(-50%);
+    bottom:calc((100dvh - var(--quadro))/2);border-radius:0 0 26px 26px}
+  #intro .acoes{z-index:3;bottom:calc((100dvh - var(--quadro))/2);
+    padding-bottom:30px;gap:14px}
+  #intro .marca{font-size:15px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+  #btn-entrar{padding:16px 46px;font-size:18px}
+  #btn-entrar:hover{background:#fff}
+}
+
+/* Modais e gaveta proporcionais já no tablet/computador */
+@media(min-width:760px){
+  .modal-caixa{box-shadow:0 34px 90px rgba(40,4,10,.5)}
+  .modal-topo{padding:24px 28px 16px}
+  .modal-topo h3{font-size:28px}
+  #modal-peca .cadastro{padding:24px 28px 30px}
+  #modal-parcelas .config-parcelas,#modal-cupom .config-parcelas,
+  #modal-entrega .config-parcelas{padding:8px 28px 30px}
+  .relatorio-corpo{padding:24px 28px 30px}
+  #gaveta{box-shadow:-24px 0 60px rgba(40,4,10,.35)}
+  .gaveta-topo{padding:22px 28px 14px}
+  .gaveta-topo h2{font-size:27px}
+  .gaveta-corpo{padding:24px 28px 36px}
+}
+
+@media(min-width:1024px){
+  .wrap{max-width:1240px;padding:0 28px}
+  ::selection{background:var(--rose2);color:var(--vinho-escuro)}
+  button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
+    outline:2px solid var(--vinho2);outline-offset:2px}
+
+  /* topo */
+  .demo{font-size:14px;padding:10px 16px}
+  .topo{padding:14px 0;gap:16px}
+  .topo .logo{width:60px;height:60px}
+  .topo .nome strong{font-size:30px}
+  .topo .nome span{font-size:13.5px;margin-top:2px}
+  nav{gap:8px}
+  nav button{padding:11px 22px;font-size:16px}
+
+  /* live em evidência */
+  .live .wrap{padding-top:50px;padding-bottom:58px}
+  .live h1{font-size:54px;margin:20px 0 10px}
+  .live .sub{font-size:19px;margin-bottom:28px}
+  .cupom-loja .wrap{font-size:16.5px;padding-top:14px;padding-bottom:14px}
+  .destaque{grid-template-columns:1.02fr 1fr;border-radius:28px;min-height:540px}
+  .destaque .tag{top:18px;left:18px;font-size:13.5px;padding:8px 14px}
+  .destaque .info{padding:42px 44px 44px;align-self:center}
+  .destaque h2{font-size:37px}
+  .destaque .desc{font-size:17px;margin:10px 0 16px}
+  .destaque .preco{font-size:39px}
+  .destaque .pix-linha{font-size:17px}
+  .destaque .parcela{font-size:15.5px}
+  .destaque .acoes-compra{gap:12px;margin-top:22px}
+  .destaque .btn-comprar{flex:1.25 1 200px;padding:16px 20px;font-size:17.5px}
+  .destaque .btn-sacola-add{flex:1 1 180px;padding:16px 18px}
+  .destaque .btn-reservar{flex:1 1 170px;padding:16px 18px}
+
+  /* vitrine */
+  section.bloco{padding:66px 0 14px}
+  .bloco h2{font-size:42px}
+  .bloco .linha-sub{font-size:18px;margin-top:8px}
+  .filtros{gap:10px;margin:26px 0 24px}
+  .filtros button{padding:11px 22px;font-size:16px}
+  .filtros button:not(.ativo):hover{border-color:var(--vinho2);color:var(--vinho)}
+  .grade{grid-template-columns:repeat(4,1fr);gap:24px}
+  .card{border-radius:20px;transition:transform .25s ease,box-shadow .25s ease}
+  .card .foto{overflow:hidden}
+  .card .foto img{transition:transform .45s ease}
+  .card .corpo{padding:17px 17px 19px}
+  .card h3{font-size:19.5px}
+  .card .preco{font-size:23px}
+  .card .pix-linha{font-size:14px}
+  .card .parcela{font-size:13.5px}
+  .card .tamanhos button{min-width:44px;min-height:44px}
+  .card .btn-comprar,.card .btn-reservar{padding:13px 14px;font-size:16px}
+  .card .linha-acoes button{padding:12px 6px;font-size:15px}
+
+  /* como funciona + rodapé */
+  .como{margin-top:66px;padding:62px 0 66px}
+  .como h2{font-size:42px !important}
+  .passos{gap:40px;margin-top:34px}
+  .passo .num{font-size:52px}
+  .passo h3{font-size:24px;margin:12px 0 8px}
+  .passo p{font-size:17px}
+  .nota-pagamento{margin-top:38px;padding:24px 28px;font-size:17px;border-radius:18px}
+  footer{padding:48px 0 calc(48px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  footer img{width:72px;height:72px}
+  footer p{font-size:16px}
+  footer .rever{padding:12px 24px;font-size:16px}
+  footer .rever:hover{background:rgba(248,231,227,.12)}
+
+  /* painel: os 4 cards em 2×2; o card aberto ocupa a largura toda
+     para pedidos, entregas e produtos respirarem */
+  #painel{padding:48px 0 72px}
+  .painel-topo h2{font-size:40px}
+  .painel-topo p{font-size:17px;max-width:46em}
+  .aviso-pedidos{padding:20px 24px;border-radius:20px}
+  .painel-cards{grid-template-columns:1fr 1fr;gap:18px;margin-top:28px;align-items:start}
+  .painel-card{border-radius:24px}
+  .painel-card.aberto{grid-column:1/-1}
+  .painel-card-toggle{padding:22px 24px;min-height:118px;gap:16px}
+  .painel-card-icone{width:54px;height:54px}
+  .painel-card-nome{font-size:28px}
+  .painel-card-resumo{font-size:15.5px}
+  .painel-card-corpo{padding:24px 28px 28px}
+  .painel .subsec{font-size:22px}
+  .painel .ajuda{font-size:16px;max-width:52em}
+  .interruptor{max-width:640px;padding:12px 12px 12px 22px;font-size:17.5px}
+  .btn-painel{max-width:560px;padding:17px 24px;font-size:17.5px}
+  .resumo-atual{max-width:640px;font-size:15.5px}
+  .numeros{max-width:780px;gap:14px}
+  .numero{padding:20px}
+  .numero b{font-size:30px}
+  .numero span{font-size:14.5px}
+  .escolha{gap:14px}
+  .escolha button{padding:12px;font-size:16px;border-radius:18px}
+  .escolha button img{width:60px;height:74px}
+  .escolha button:hover{border-color:var(--rose3)}
+  .escolha button.sel:hover{border-color:var(--vinho)}
+  .pedido{padding:18px 20px;border-radius:18px}
+  .produto-linha{padding:12px 16px 12px 12px}
+  .produto-linha .info b{font-size:17px}
+
+  /* modais centralizados e proporcionais */
+  .modal-fundo{padding:32px}
+  .modal-caixa{max-width:620px}
+  #modal-peca .modal-caixa{max-width:680px}
+  .foto-campo img{height:310px}
+  .foto-campo .sem-foto{padding:42px 20px}
+  #gaveta{width:520px}
+
+  /* sacola flutuante no canto e aviso no outro, sem tampar a vitrine */
+  #barra-sacola{left:auto;right:24px;transform:none;width:min(400px,calc(100vw - 48px));
+    bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    padding:11px 11px 11px 20px;font-size:16px;border-radius:18px}
+  #barra-sacola button{padding:12px 18px}
+  #toast{left:24px;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translateY(16px);text-align:left;max-width:min(380px,calc(100vw - 48px));
+    padding:13px 18px;font-size:15px;border-radius:16px}
+  #toast.mostra{transform:translateY(0)}
+}
+
+@media(min-width:1200px){
+  .lista-produtos{grid-template-columns:repeat(3,1fr)}
+  #pedidos{grid-template-columns:1fr 1fr;align-items:start}
+}
+@media(min-width:1500px){
+  .wrap{max-width:1320px}
+}
+
+/* Hover só onde existe mouse — nada de card pulando no toque */
+@media(min-width:1024px) and (hover:hover){
+  .card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(66,6,14,.14)}
+  .card:hover .foto img{transform:scale(1.045)}
+  .tamanhos button:not(:disabled):not(.sel):hover{border-color:var(--vinho2);color:var(--vinho)}
+  .btn-sacola-add:hover{background:var(--rose2)}
+}
+@media(prefers-reduced-motion:reduce){
+  .card,.card .foto img{transition:none}
+  .card:hover{transform:none}
+  .card:hover .foto img{transform:none}
+}
+/* ================= Refinamento visual v2 ================= */
+:root{--ouro:#c9a063;--ouro-claro:#e3c78f;--raio:22px}
+::selection{background:var(--vinho);color:#fff}
+:focus-visible{outline:2px solid var(--dourado);outline-offset:2px}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* gaveta fechada some de verdade (teclado e leitor de tela não chegam nela) */
+#gaveta{visibility:hidden;transition:transform .35s ease,visibility 0s linear .35s;box-shadow:0 -20px 60px rgba(40,4,10,.3)}
+#gaveta.aberta{visibility:visible;transition:transform .35s ease,visibility 0s}
+
+/* ---------- topo ---------- */
+.demo{font-size:12.5px;padding:7px 14px;letter-spacing:.03em;
+  background:linear-gradient(90deg,#2d040a,var(--vinho-escuro) 50%,#2d040a)}
+.demo b{color:var(--ouro-claro)}
+header{background:rgba(255,250,248,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:0;box-shadow:0 8px 26px rgba(66,6,14,.05)}
+header::after{content:"";display:block;height:1px;background:linear-gradient(90deg,transparent,var(--ouro),transparent);opacity:.6}
+header .wrap.topo{padding-left:16px;padding-right:16px;padding-top:10px;padding-bottom:10px}
+@media(min-width:1024px){header .wrap.topo{padding-left:28px;padding-right:28px;padding-top:14px;padding-bottom:14px}}
+.topo .logo{box-shadow:0 0 0 2px var(--branco),0 0 0 3.5px var(--ouro),0 8px 18px rgba(66,6,14,.22)}
+.topo .nome strong{letter-spacing:.2em}
+nav{background:var(--rose);padding:4px;border-radius:999px;gap:2px;flex:none}
+nav button{transition:background .2s,color .2s,box-shadow .2s}
+nav button.ativo{box-shadow:0 5px 14px rgba(109,15,26,.32)}
+nav button:not(.ativo):hover{border-color:transparent;background:rgba(255,255,255,.75)}
+@media(max-width:560px){
+  .topo .nome strong{font-size:18px;letter-spacing:.14em}
+  nav button{padding:8px 11px;font-size:13.5px}
+}
+@media(max-width:360px){
+  .topo .logo{width:38px;height:38px}
+  .topo .nome strong{font-size:16px;letter-spacing:.1em}
+  nav button{padding:8px 9px;font-size:13px}
+}
+
+/* ---------- live / destaque ---------- */
+.live{position:relative;overflow:hidden;
+  background:radial-gradient(70% 90% at 92% -10%,rgba(227,199,143,.22) 0,transparent 55%),
+    radial-gradient(120% 140% at 85% 0%,#9c2434 0%,var(--vinho) 46%,var(--vinho-escuro) 100%)}
+.live::before{content:"";position:absolute;right:-140px;bottom:-190px;width:460px;height:460px;border-radius:50%;
+  border:1px solid rgba(227,199,143,.28);box-shadow:0 0 0 46px rgba(227,199,143,.05),0 0 0 100px rgba(227,199,143,.03);pointer-events:none}
+.live .wrap{position:relative}
+.live h1{font-size:clamp(32px,6.6vw,58px);line-height:1.07;letter-spacing:.004em;max-width:14em}
+.live .sub{color:#f0d3cd;font-size:17px;line-height:1.55}
+.selo-live{background:linear-gradient(135deg,#d92a3b,#b3121f);box-shadow:0 8px 20px rgba(200,30,46,.42)}
+.destaque{border-radius:28px;box-shadow:0 34px 70px rgba(20,2,6,.4),0 0 0 1px rgba(227,199,143,.4)}
+.destaque .tag{background:rgba(66,6,14,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  border:1px solid rgba(227,199,143,.55);color:#fbe9e4}
+.destaque h2{font-size:clamp(28px,3.6vw,40px);color:var(--vinho-escuro)}
+.destaque .desc{line-height:1.5}
+.destaque .codigo,.card .codigo{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#a78389;margin:0}
+.preco{font-family:"Marcellus",serif;font-weight:400;font-size:38px;letter-spacing:.01em;line-height:1.1}
+.preco small{font-family:"Jost",system-ui,sans-serif;letter-spacing:0}
+.card .preco{font-size:24px;margin-top:8px}
+.pix-linha{display:inline-block;background:#e4f3eb;color:#17623f;font-weight:600;padding:3px 11px;border-radius:999px;font-size:14px;margin-top:8px}
+.card .pix-linha{font-size:12.5px;padding:2px 9px;margin-top:6px;align-self:flex-start}
+.destaque .pix-linha{font-size:15px}
+.parcela{margin-top:5px}
+.card .corpo .parcela{font-size:12.5px;color:var(--suave)}
+.rotulo{color:var(--suave);font-weight:500}
+.tamanhos button{transition:background .15s,border-color .15s,color .15s,transform .1s}
+.tamanhos button:not(:disabled):active{transform:scale(.94)}
+.tamanhos button.sel{background:linear-gradient(135deg,var(--vinho2),var(--vinho-escuro));box-shadow:0 5px 12px rgba(109,15,26,.28)}
+.tamanhos button:disabled{background:repeating-linear-gradient(135deg,#f6e9e5 0 6px,#f1e0da 6px 12px)}
+.estoque{display:inline-block;background:#fbeceb;border-radius:999px;padding:4px 12px;font-size:13.5px}
+.estoque-detalhe{color:#a78389;font-size:13px;margin:8px 0 0}
+
+/* ---------- botões ---------- */
+.btn-comprar{background:linear-gradient(135deg,var(--vinho2),var(--vinho) 55%,var(--vinho-escuro));
+  box-shadow:0 10px 22px rgba(109,15,26,.28);transition:transform .15s,box-shadow .2s,filter .2s}
+.btn-comprar:hover{background:linear-gradient(135deg,#a01f30,var(--vinho2) 55%,var(--vinho));filter:saturate(1.1)}
+.btn-comprar:active{transform:scale(.985)}
+.btn-comprar:disabled{background:#d9c3be;box-shadow:none;color:#fff;cursor:not-allowed}
+.btn-reservar{transition:background .2s,transform .15s}
+.btn-reservar:active{transform:scale(.985)}
+.btn-reservar:disabled,.btn-sacola-add:disabled{opacity:.5;cursor:not-allowed}
+
+/* ---------- catálogo ---------- */
+section.bloco{padding:52px 0 8px}
+.bloco h2::after,.como h2::after{content:"";display:block;width:64px;height:2px;margin-top:14px;
+  background:linear-gradient(90deg,var(--ouro),transparent)}
+.filtros{flex-wrap:nowrap;overflow-x:auto;margin:22px -18px 22px;padding:2px 18px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:none;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
+.filtros button.ativo{background:linear-gradient(135deg,var(--vinho2),var(--vinho-escuro));box-shadow:0 6px 14px rgba(109,15,26,.25)}
+@media(min-width:760px){.filtros{flex-wrap:wrap;overflow:visible;margin:24px 0 22px;padding:0}}
+.grade{gap:14px}
+@media(min-width:760px){.grade{gap:24px}}
+.card{border:0;border-radius:var(--raio);box-shadow:0 0 0 1px var(--linha),0 14px 30px rgba(66,6,14,.07);
+  transition:transform .28s ease,box-shadow .28s ease}
+.card .foto{overflow:hidden;background:var(--rose)}
+.card .foto img{aspect-ratio:3/4;transition:transform .7s ease}
+.card .foto::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;pointer-events:none;
+  background:linear-gradient(transparent,rgba(30,3,8,.22))}
+.card .badge{background:rgba(66,6,14,.85);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  border:1px solid rgba(227,199,143,.5);z-index:1}
+.card .badge.live-badge{background:#c81e2e;border-color:transparent}
+.card .badge.esgotado-badge{background:rgba(60,40,44,.88);border-color:transparent}
+.card .corpo{padding:14px 14px 16px}
+.card h3{font-size:19px;color:var(--tinta);margin-bottom:2px}
+.card .estoque-card{font-size:12.5px;color:var(--vinho2);font-weight:600;margin-top:10px}
+.btn-sacola-add{border-radius:12px}
+@media(min-width:1024px) and (hover:hover){
+  .card:hover{box-shadow:0 0 0 1px var(--rose3),0 26px 48px rgba(66,6,14,.16)}
+}
+
+/* ---------- como funciona ---------- */
+.como{background:linear-gradient(180deg,var(--rose),#f4dcd6)}
+.passo{background:rgba(255,255,255,.62);border:1px solid var(--rose2);border-radius:22px;padding:22px 22px 24px}
+.passo .num{width:50px;height:50px;border-radius:50%;border:1px solid var(--ouro);display:flex;align-items:center;
+  justify-content:center;font-size:26px;background:#fff}
+.nota-pagamento{border-left:4px solid var(--ouro);border-radius:6px 16px 16px 6px}
+
+/* ---------- rodapé ---------- */
+footer{background:linear-gradient(180deg,var(--vinho-escuro),#2d040a);border-top:1px solid rgba(227,199,143,.4)}
+footer img{box-shadow:0 0 0 2px #2d040a,0 0 0 3.5px var(--ouro)}
+footer .rever{transition:background .2s}
+footer .rever:hover{background:rgba(255,255,255,.08)}
+
+/* ---------- painel ---------- */
+.painel-card{border-radius:24px;transition:box-shadow .25s}
+.painel-card.aberto{box-shadow:0 18px 44px rgba(66,6,14,.13)}
+.painel-card-icone{background:linear-gradient(135deg,var(--rose),var(--rose2))}
+.numero{background:linear-gradient(180deg,var(--rose),#f6dfda)}
+.btn-painel{border-radius:16px;box-shadow:0 8px 18px rgba(109,15,26,.18)}
+.btn-painel-sec{box-shadow:none}
+.pedido{border-radius:18px}
+.btn-reserva-pagar{background:var(--verde);color:#fff;border:0;border-radius:12px;padding:11px 16px;
+  font-weight:700;font-size:14.5px;white-space:nowrap}
+.btn-reserva-pagar:hover{filter:brightness(1.08)}
+.btn-reserva-cancelar{background:none;border:1.5px solid var(--rose3);color:var(--suave);border-radius:12px;
+  padding:9px 14px;font-weight:600;font-size:14px;white-space:nowrap;min-height:40px}
+.btn-reserva-cancelar:hover{background:var(--rose)}
+
+/* ---------- gaveta, toast, sacola ---------- */
+.gaveta-topo h2{font-size:26px}
+.fechar{transition:background .2s}
+.fechar:hover{background:var(--rose2)}
+#toast{box-shadow:0 14px 34px rgba(20,2,6,.35);border:1px solid rgba(227,199,143,.3)}
+#barra-sacola{border:1px solid rgba(227,199,143,.35)}
+@media(min-width:760px){.live h1{max-width:22em}}
+
+/* ================= v3: identidade visual da demo (loja fictícia de exemplo) =================
+   veludo vinho + blush + champagne/bronze; letras finas e geométricas da placa;
+   arcos de LED da loja como motivo gráfico. */
+:root{--dourado:#b58a63;--ouro:#c4986f;--ouro-claro:#ecd2b4;--malva:#7a5568}
+body{background:#fffaf6}
+.topo .nome strong{font-family:"Josefin Sans","Marcellus",system-ui,sans-serif;font-weight:400;letter-spacing:.3em;font-size:26px}
+.topo .nome span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;margin-top:3px}
+@media(min-width:1024px){.topo .nome strong{font-size:31px}}
+@media(max-width:560px){.topo .nome strong{font-size:18px;letter-spacing:.2em}}
+@media(max-width:360px){.topo .nome strong{font-size:16px;letter-spacing:.14em}}
+footer p strong{font-family:"Josefin Sans","Marcellus",sans-serif!important;font-weight:400;letter-spacing:.3em!important}
+footer a{color:#f8e7e3;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(236,210,180,.6)}
+footer a:hover{color:#fff}
+footer p{line-height:1.75}
+
+/* arcos de LED saindo por trás do card da live */
+.live::before{content:"";position:absolute;top:84px;right:max(36px,calc(50% - 584px));bottom:auto;width:270px;height:420px;
+  border-radius:999px 999px 0 0;border:2px solid rgba(236,210,180,.62);border-bottom:0;
+  background:linear-gradient(180deg,rgba(236,210,180,.2),rgba(236,210,180,.03) 80%);
+  box-shadow:0 0 34px rgba(236,210,180,.38),inset 0 0 34px rgba(236,210,180,.2);pointer-events:none}
+.live::after{content:"";position:absolute;top:128px;right:max(76px,calc(50% - 544px));width:190px;height:380px;
+  border-radius:999px 999px 0 0;border:1px solid rgba(236,210,180,.34);border-bottom:0;pointer-events:none}
+@media(max-width:1100px){.live::before{right:24px;width:220px}.live::after{right:64px;width:140px}}
+@media(max-width:759px){
+  .live::before{top:40px;right:-70px;width:200px;height:300px;opacity:.5}
+  .live::after{top:70px;right:-30px;width:130px;height:260px;opacity:.5}
+}
+
+/* números dos passos em formato de arco */
+.passo .num{width:46px;height:58px;border-radius:999px 999px 10px 10px;border-color:var(--ouro);
+  background:linear-gradient(180deg,#fff,#fbeee9);font-size:24px;color:var(--dourado)}
+.como{background:linear-gradient(180deg,#f8e7e3,#f2d9d2)}
+.passo{background:rgba(255,255,255,.7)}
+.bloco h2::after,.como h2::after{background:linear-gradient(90deg,var(--ouro),transparent)}
+.card .foto{background:#f3dcd6}
+.live .wrap{z-index:1}
+@media(max-width:759px){.live::before,.live::after{opacity:.32}}
+
+/* abertura: o vídeo já traz o nome da marca; em tela larga ele aparece inteiro, sem cortar */
+#intro{background:radial-gradient(120% 90% at 50% 40%,#6d0f1a,#1c0207)}
+#intro .marca{display:none}
+@media(min-aspect-ratio:1/1){#intro video{object-fit:contain}}
+
+</style>
+<style>
+.logo-texto{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#f8e7e3;color:#5c0a16;font-family:Marcellus,serif;font-size:20px;letter-spacing:.06em;border:2px solid #c9a24b;flex:none}
+.logo-texto.rodape{margin-bottom:10px}
+.marca-generica{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.marca-generica span{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;background:#f8e7e3;color:#5c0a16;font-family:Marcellus,serif;font-size:52px;letter-spacing:.06em;border:3px solid #c9a24b;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+</style>
+</head>
+<body>
+
+<div id="intro" aria-label="Abertura da loja">
+  <div class="marca-generica" aria-hidden="true"><span>LE</span></div>
+  <div class="veu"></div>
+  <div class="acoes">
+    <div class="marca">Loja Exemplo</div>
+    <button id="btn-entrar" type="button">Entrar na loja</button>
+  </div>
+</div>
+
+<div class="demo"><b>Demonstração</b> — produtos e preços de exemplo, para mostrar como a loja funciona. Nenhuma cobrança é feita aqui.</div>
+
+<header>
+  <div class="wrap topo">
+    <span class="logo logo-texto" aria-hidden="true">LE</span>
+    <div class="nome"><strong>LOJA EXEMPLO</strong><span>Moda feminina · loja fictícia de demonstração · @lojaexemplo</span></div>
+    <nav aria-label="Áreas da loja">
+      <button type="button" id="nav-loja" class="ativo">Loja</button>
+      <button type="button" id="nav-painel">Painel da lojista<span class="selo-novos" id="selo-novos" hidden>0</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="loja">
+  <div class="cupom-loja" id="cupom-loja" hidden></div>
+  <section class="live" id="secao-live">
+    <div class="wrap">
+      <span class="selo-live" id="selo-live"><span class="ponto"></span><span id="selo-texto">Ao vivo agora</span></span>
+      <h1 id="live-titulo">A peça que ela está mostrando é esta.</h1>
+      <p class="sub" id="live-sub">Clicou no link durante a live? Você cai direto na peça da vez — escolhe o tamanho e paga na hora, sem esperar a live acabar e sem perder a sua.</p>
+      <article class="destaque" id="destaque"></article>
+    </div>
+  </section>
+
+  <section class="bloco">
+    <div class="wrap">
+      <h2>A loja, aberta o tempo todo</h2>
+      <p class="linha-sub">Fora da live também dá para comprar: junte as peças na sacola, escolha os tamanhos e pague tudo de uma vez, com Pix ou cartão parcelado.</p>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria"></div>
+      <div class="grade" id="grade"></div>
+    </div>
+  </section>
+
+  <section class="como">
+    <div class="wrap">
+      <h2 style="font-size:clamp(26px,4.5vw,36px);color:var(--vinho)">Como comprar na live</h2>
+      <div class="passos">
+        <div class="passo"><div class="num">1</div><h3>A lojista marca a peça</h3>
+          <p>Durante a live, ela toca em um botão no painel e diz qual peça está mostrando agora — o vestido vermelho, a calcinha de renda, o que for.</p></div>
+        <div class="passo"><div class="num">2</div><h3>A cliente cai direto nela</h3>
+          <p>Quem clica no link da loja durante a live abre exatamente naquela peça, com preço e tamanhos. Nada de procurar no catálogo enquanto a live continua.</p></div>
+        <div class="passo"><div class="num">3</div><h3>Paga na hora — ou reserva</h3>
+          <p>Pix ou cartão parcelado na hora, e a venda está fechada — dá para juntar várias peças na sacola e pagar uma vez só, com o cupom da loja se tiver — aquele que ela divulga no story ou anuncia na live. Quem quer pensar um pouco reserva por 10 minutos, com contagem regressiva.</p></div>
+      </div>
+      <div class="nota-pagamento">
+        <b>Pagamento seguro, na conta da loja.</b> Na versão de verdade, o Pix e o cartão passam por uma empresa de pagamentos
+        (como o Mercado Pago), com a conta no nome e no CNPJ da loja. O dinheiro cai direto para a loja —
+        ninguém mais vê o cartão da cliente, e ninguém precisa guardar número de cartão.
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="painel" class="painel">
+  <div class="wrap">
+    <div class="painel-topo">
+      <div>
+        <h2>Painel da lojista</h2>
+        <p>É aqui que ela controla a live e vê o que vendeu. Toque em um card para abrir e ver as informações; toque de novo para fechar.</p>
+      </div>
+    </div>
+
+    <div class="aviso-pedidos" id="aviso-pedidos" role="alert" hidden>
+          <span class="sino" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          </span>
+          <div class="aviso-texto">
+            <b id="aviso-titulo">Chegou um pedido novo!</b>
+            <span id="aviso-detalhe">Toque no card Pedidos para ver o que foi comprado, o tamanho, o pagamento e o contato da cliente. O destaque só sai quando você marcar como visto.</span>
+          </div>
+          <button type="button" id="btn-marcar-todos">Marcar todos como vistos</button>
+        </div>
+
+    <div class="painel-cards">
+
+    <!-- ===== Card: Live ===== -->
+    <section class="painel-card" id="card-live" aria-labelledby="card-live-titulo">
+      <button type="button" class="painel-card-toggle" aria-expanded="false" aria-controls="corpo-card-live">
+        <span class="painel-card-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></span>
+        <span class="painel-card-titulo"><span class="painel-card-nome" id="card-live-titulo">Live</span><span class="painel-card-resumo" id="resumo-card-live">Live ligada</span></span>
+        <span class="painel-card-seta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div class="painel-card-corpo" id="corpo-card-live" hidden>
+      <div class="interruptor">
+        <span class="estado-live-wrap"><span class="ponto-live" aria-hidden="true"></span><span id="estado-live">Live ligada</span></span>
+        <button type="button" id="btn-live" class="ligado" aria-pressed="true">Desligar</button>
+      </div>
+
+      <h4 class="subsec">Qual peça você está mostrando agora?</h4>
+      <div class="peca-atual" id="peca-live-atual"></div>
+      <p class="ajuda">Busque pelo <b>nome ou pelo código</b> da peça — nada de rolar uma lista com milhares de produtos. Toque no resultado: ela vira o destaque da loja na mesma hora, e quem clicar no link da live cai direto nela.</p>
+      <div class="busca-live">
+        <span class="lupa" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
+        <input type="search" id="busca-live" placeholder="Nome ou código — ex.: vestido, LJ-1001"
+          autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+          aria-label="Buscar a peça da live por nome ou código">
+        <button type="button" class="limpar" id="btn-limpar-busca-live" aria-label="Limpar a busca" hidden>✕</button>
+      </div>
+      <p class="busca-status" id="busca-live-status" aria-live="polite"></p>
+      <div class="escolha" id="escolha"></div>
+      <button type="button" class="btn-painel btn-painel-sec" id="btn-simular">Ver como a cliente vê ao clicar no link da live</button>
+      </div>
+    </section>
+
+    <!-- ===== Card: Pedidos ===== -->
+    <section class="painel-card" id="card-pedidos" aria-labelledby="card-pedidos-titulo">
+      <button type="button" class="painel-card-toggle" aria-expanded="false" aria-controls="corpo-card-pedidos">
+        <span class="painel-card-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg></span>
+        <span class="painel-card-titulo"><span class="painel-card-nome" id="card-pedidos-titulo">Pedidos</span><span class="painel-card-resumo" id="resumo-card-pedidos">Nenhum pedido novo</span></span>
+        <span class="pill-novos" id="pill-novos" hidden></span>
+        <span class="painel-card-seta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div class="painel-card-corpo" id="corpo-card-pedidos" hidden>
+      <div class="numeros">
+            <div class="numero"><b id="num-pedidos">0</b><span>pedidos pagos</span></div>
+            <div class="numero"><b id="num-reservas">0</b><span>reservas ativas</span></div>
+            <div class="numero"><b id="num-valor">R$ 0</b><span>vendido (demonstração)</span></div>
+          </div>
+
+      <h4 class="subsec">Compras a entregar<span class="pill-espera" id="pill-entregas" hidden></span></h4>
+      <p class="ajuda">Tudo o que já foi pago e ainda não saiu da loja fica aqui, com o <b>nome e o WhatsApp de quem comprou</b>, separado do jeito que a cliente escolheu no checkout: <b>entregar na casa dela</b> (com o endereço) ou <b>retirar na loja</b>. Quando entregar ou a cliente retirar, toque no botão da compra e ela sai da lista. Pedido novo fica destacado até você marcar como visto.</p>
+      <div id="entregas"></div>
+
+      <h4 class="subsec">Relatório do dia</h4>
+      <button type="button" class="btn-painel" id="btn-relatorio" aria-haspopup="dialog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            Relatório do dia
+          </button>
+      <p class="resumo-atual" id="resumo-relatorio-atual"></p>
+
+      <h4 class="subsec">Pedidos e reservas</h4>
+      <p class="ajuda">Toda compra entra aqui na hora — feita na live ou fora dela, com a loja aberta o dia todo — com aviso de pedido novo, peça, tamanho, forma de pagamento, valor, contato da cliente e horário. O pedido fica destacado até você marcar como visto. Reserva tem 10 minutos para pagar; se passar, a peça volta para a vitrine.</p>
+      <div class="pedidos" id="pedidos"></div>
+      </div>
+    </section>
+
+    <!-- ===== Card: Produtos ===== -->
+    <section class="painel-card" id="card-produtos" aria-labelledby="card-produtos-titulo">
+      <button type="button" class="painel-card-toggle" aria-expanded="false" aria-controls="corpo-card-produtos">
+        <span class="painel-card-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 3.6 16 2a4 4 0 0 1-8 0L3.6 3.6a2 2 0 0 0-1.3 2.4L4 12l3-1v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9l3 1 1.7-6a2 2 0 0 0-1.3-2.4z"/></svg></span>
+        <span class="painel-card-titulo"><span class="painel-card-nome" id="card-produtos-titulo">Produtos</span><span class="painel-card-resumo" id="resumo-card-produtos">Peças da loja e estoque</span></span>
+        <span class="painel-card-seta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div class="painel-card-corpo" id="corpo-card-produtos" hidden>
+      <button type="button" class="btn-painel" id="btn-nova-peca" aria-haspopup="dialog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Adicionar nova peça
+          </button>
+      <p class="resumo-atual">A peça nova entra na loja na hora, com foto, preço, código e estoque por tamanho — e já aparece na lista abaixo e pode ser buscada no card Live.</p>
+
+      <h4 class="subsec">Peças da loja</h4>
+      <p class="ajuda">Tudo o que está à venda, com preço e estoque de cada tamanho. Tamanho com 0 aparece esgotado para a cliente.</p>
+      <div class="lista-produtos" id="lista-produtos"></div>
+      </div>
+    </section>
+
+    <!-- ===== Card: Configurações da loja ===== -->
+    <section class="painel-card" id="card-config" aria-labelledby="card-config-titulo">
+      <button type="button" class="painel-card-toggle" aria-expanded="false" aria-controls="corpo-card-config">
+        <span class="painel-card-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span>
+        <span class="painel-card-titulo"><span class="painel-card-nome" id="card-config-titulo">Configurações da loja</span><span class="painel-card-resumo" id="resumo-card-config">Cupom, parcelamento e entrega</span></span>
+        <span class="painel-card-seta" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div class="painel-card-corpo" id="corpo-card-config" hidden>
+      <h4 class="subsec">Cupom da loja</h4>
+      <p class="ajuda">Para lançar no dia a dia, sem depender da live: você liga o cupom, divulga o código no <b>story</b> e a cliente usa no site a qualquer hora — com a live ligada ou desligada.</p>
+      <button type="button" class="btn-painel" id="btn-cupom" aria-haspopup="dialog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>
+            Cupom da loja
+          </button>
+      <p class="resumo-atual" id="resumo-cupom-atual"></p>
+
+      <h4 class="subsec">Parcelamento no cartão</h4>
+      <button type="button" class="btn-painel" id="btn-parcelas" aria-haspopup="dialog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            Parcelamento no cartão
+          </button>
+      <p class="resumo-atual" id="resumo-parcelas-atual"></p>
+
+      <h4 class="subsec">Taxa de entrega</h4>
+      <button type="button" class="btn-painel" id="btn-entrega" aria-haspopup="dialog">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h13v9H1zM14 11h4l3 3v3h-7z"/><circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg>
+            Taxa de entrega
+          </button>
+      <p class="resumo-atual" id="resumo-entrega-atual"></p>
+      </div>
+    </section>
+
+    </div><!-- /painel-cards -->
+
+    <!-- Modais do painel: tudo aqui abre por botão, nada de formulário aberto -->
+    <div id="modal-peca" class="modal-fundo" hidden>
+          <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-peca-titulo" tabindex="-1">
+            <div class="modal-topo">
+              <div>
+                <h3 id="modal-peca-titulo">Adicionar nova peça</h3>
+                <p>Coloca a foto, o preço e o código — a peça entra na loja na hora e já pode ser buscada no card Live.</p>
+              </div>
+              <button type="button" class="fechar" id="btn-fechar-modal" aria-label="Fechar">✕</button>
+            </div>
+            <form class="cadastro" id="form-cadastro" novalidate>
+          <label class="foto-campo" id="foto-campo">
+            <input type="file" id="cad-foto" accept="image/*">
+            <span class="sem-foto">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#8c1a28" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <b>Toque para escolher a foto da peça</b>
+              <span>Pode ser a foto do story ou tirar uma na hora</span>
+            </span>
+            <img id="cad-preview" alt="Foto da peça nova" hidden>
+            <span class="trocar">Trocar a foto</span>
+          </label>
+
+          <div class="campo">
+            <label for="cad-nome">Nome da peça</label>
+            <input id="cad-nome" type="text" placeholder="Ex.: Vestido longo verde" autocomplete="off">
+          </div>
+
+          <div class="dupla">
+            <div class="campo">
+              <label for="cad-preco">Preço (R$)</label>
+              <input id="cad-preco" type="text" inputmode="decimal" placeholder="Ex.: 129,90" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="cad-codigo">Código da peça</label>
+              <input id="cad-codigo" type="text" placeholder="Ex.: LJ-1024" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="cad-categoria">Categoria</label>
+            <select id="cad-categoria">
+              <option>Vestidos</option>
+              <option>Conjuntos</option>
+              <option>Blusas</option>
+              <option>Saias e calças</option>
+              <option>Lingerie</option>
+            </select>
+          </div>
+
+          <div class="rotulo">Tamanhos que você tem</div>
+          <div class="tamanhos-cadastro" id="cad-tamanhos" role="group" aria-label="Tamanhos da peça nova">
+            <button type="button" data-cad-tam="P" class="sel" aria-pressed="true">P</button>
+            <button type="button" data-cad-tam="M" class="sel" aria-pressed="true">M</button>
+            <button type="button" data-cad-tam="G" class="sel" aria-pressed="true">G</button>
+            <button type="button" data-cad-tam="GG" aria-pressed="false">GG</button>
+            <button type="button" data-cad-tam="Único" aria-pressed="false">Único</button>
+            <button type="button" data-cad-tam="36" aria-pressed="false">36</button>
+            <button type="button" data-cad-tam="38" aria-pressed="false">38</button>
+            <button type="button" data-cad-tam="40" aria-pressed="false">40</button>
+            <button type="button" data-cad-tam="42" aria-pressed="false">42</button>
+            <button type="button" data-cad-tam="44" aria-pressed="false">44</button>
+            <button type="button" data-cad-tam="46" aria-pressed="false">46</button>
+          </div>
+
+          <div class="rotulo">Quantidade de cada tamanho</div>
+          <p class="ajuda" style="margin:0">Coloque quantas peças você tem de cada tamanho. Tamanho com <b>0</b> aparece como <b>esgotado</b> na loja e ninguém consegue comprar.</p>
+          <div class="estoque-cadastro" id="cad-estoque"></div>
+
+          <div class="erro" id="erro-cadastro" role="alert"></div>
+              <button type="submit" class="btn-adicionar">Adicionar à loja</button>
+            </form>
+          </div>
+        </div>
+
+    <div id="modal-parcelas" class="modal-fundo" hidden>
+          <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-parcelas-titulo" tabindex="-1">
+            <div class="modal-topo">
+              <div>
+                <h3 id="modal-parcelas-titulo">Parcelamento no cartão</h3>
+                <p>Você escolhe a regra e o site calcula sozinho: a cliente vê no checkout cada opção com o valor da parcela e o total, deixando claro o que é <b>sem juros</b> e o que é <b>com juros</b>.</p>
+              </div>
+              <button type="button" class="fechar" id="btn-fechar-parcelas" aria-label="Fechar">✕</button>
+            </div>
+            <form class="config-parcelas" id="form-parcelas" novalidate>
+              <div class="grade-config">
+                <div class="campo">
+                  <label for="cfg-sem-juros">Parcelas sem juros (até)</label>
+                  <input id="cfg-sem-juros" type="number" inputmode="numeric" min="0" max="12" step="1" value="3">
+                  <small>Ex.: 3 = a cliente parcela em até 3x sem pagar juros. Coloque 0 se todas tiverem juros.</small>
+                </div>
+                <div class="campo">
+                  <label for="cfg-max-parcelas">Máximo de parcelas</label>
+                  <input id="cfg-max-parcelas" type="number" inputmode="numeric" min="1" max="12" step="1" value="6">
+                  <small>O maior parcelamento que você quer oferecer, ex.: 6x ou 10x.</small>
+                </div>
+                <div class="campo">
+                  <label for="cfg-taxa">Juros ao mês (%)</label>
+                  <input id="cfg-taxa" type="text" inputmode="decimal" value="1,99" autocomplete="off">
+                  <small>Taxa mensal cobrada só nos meses além das parcelas sem juros.</small>
+                </div>
+              </div>
+              <div class="previa-parcelas" id="previa-parcelas" aria-live="polite"></div>
+              <div class="erro" id="erro-parcelas" role="alert"></div>
+              <p class="ajuda" style="margin:10px 0 0">Na loja de verdade, quem cobra é a empresa de pagamentos (ex.: Mercado Pago), com a taxa dela — aqui você define a regra que quer oferecer e já vê como fica para a cliente. Ao salvar, vale na hora para a loja inteira.</p>
+              <button type="submit" class="btn-adicionar">Salvar parcelamento</button>
+            </form>
+          </div>
+        </div>
+
+    <div id="modal-cupom" class="modal-fundo" hidden>
+          <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-cupom-titulo" tabindex="-1">
+            <div class="modal-topo">
+              <div>
+                <h3 id="modal-cupom-titulo">Cupom da loja</h3>
+                <p>Lance quando quiser, no dia a dia: divulgue o código no <b>story</b> (ou anuncie na live) e a cliente usa no site a qualquer hora, com a live ligada ou desligada. O desconto entra sozinho no checkout.</p>
+              </div>
+              <button type="button" class="fechar" id="btn-fechar-cupom" aria-label="Fechar">✕</button>
+            </div>
+            <form class="config-parcelas" id="form-cupom" novalidate>
+              <div class="rotulo" style="margin-top:14px">Cupom ligado ou desligado?</div>
+              <div class="liga-desliga" role="group" aria-label="Ligar ou desligar o cupom">
+                <button type="button" id="cupom-ligado" aria-pressed="false">Cupom ligado</button>
+                <button type="button" id="cupom-desligado" aria-pressed="true">Cupom desligado</button>
+              </div>
+              <div class="dupla">
+                <div class="campo">
+                  <label for="cfg-cupom-codigo">Código do cupom</label>
+                  <input id="cfg-cupom-codigo" type="text" maxlength="20" autocomplete="off" placeholder="Ex.: STORY10" style="text-transform:uppercase">
+                  <small>É o código que você divulga no story ou fala na live. Sem espaços, ex.: STORY10.</small>
+                </div>
+                <div class="campo">
+                  <label for="cfg-cupom-percentual">Desconto (%)</label>
+                  <input id="cfg-cupom-percentual" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 10">
+                  <small>Ex.: 10 = 10% de desconto no valor das peças.</small>
+                </div>
+              </div>
+              <div class="previa-parcelas" id="previa-cupom" aria-live="polite"></div>
+              <div class="divulgacao-story" id="divulgacao-story">
+                <div class="rotulo">Texto pronto para o story</div>
+                <p id="texto-divulgacao-cupom"></p>
+                <button type="button" class="btn-copiar-story" id="btn-copiar-story">Copiar texto do story</button>
+                <small>Copie e cole no story do Instagram. Para o código valer no site, salve com o cupom ligado — ele fica anunciado na loja e funciona no checkout a qualquer hora, mesmo sem live.</small>
+              </div>
+              <div class="erro" id="erro-cupom" role="alert"></div>
+              <button type="submit" class="btn-adicionar">Salvar cupom</button>
+            </form>
+          </div>
+        </div>
+
+    <div id="modal-entrega" class="modal-fundo" hidden>
+          <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-entrega-titulo" tabindex="-1">
+            <div class="modal-topo">
+              <div>
+                <h3 id="modal-entrega-titulo">Taxa de entrega</h3>
+                <p>Vale só para quem escolhe <b>entrega em casa</b> — retirar na loja continua grátis. O site soma a taxa sozinho no checkout.</p>
+              </div>
+              <button type="button" class="fechar" id="btn-fechar-entrega" aria-label="Fechar">✕</button>
+            </div>
+            <form class="config-parcelas" id="form-entrega" novalidate>
+              <div class="dupla">
+                <div class="campo">
+                  <label for="cfg-taxa-entrega">Taxa de entrega (R$)</label>
+                  <input id="cfg-taxa-entrega" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 10,00">
+                  <small>Quanto custa entregar na casa da cliente, ex.: 10,00.</small>
+                </div>
+                <div class="campo">
+                  <label for="cfg-entrega-gratis">Entrega grátis a partir de (R$)</label>
+                  <input id="cfg-entrega-gratis" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 200,00">
+                  <small>Pedido a partir desse valor não paga entrega. Coloque 0 se nunca for grátis.</small>
+                </div>
+              </div>
+              <div class="previa-parcelas" id="previa-entrega" aria-live="polite"></div>
+              <div class="erro" id="erro-entrega" role="alert"></div>
+              <button type="submit" class="btn-adicionar">Salvar taxa de entrega</button>
+            </form>
+          </div>
+        </div>
+
+    <div id="modal-relatorio" class="modal-fundo" hidden>
+          <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-relatorio-titulo" tabindex="-1">
+            <div class="modal-topo">
+              <div>
+                <h3 id="modal-relatorio-titulo">Relatório do dia</h3>
+                <p>As vendas de hoje, somadas sozinhas a cada pedido pago.</p>
+              </div>
+              <button type="button" class="fechar" id="btn-fechar-relatorio" aria-label="Fechar">✕</button>
+            </div>
+            <div class="relatorio-corpo" id="relatorio-corpo"></div>
+          </div>
+        </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo-texto rodape" aria-hidden="true">LE</span>
+    <p><strong style="color:#fff;font-family:Marcellus,serif;letter-spacing:.14em">LOJA EXEMPLO</strong><br>
+    Moda feminina · Novidades toda semana<br>Rua Exemplo, 123 · Sua Cidade<br><a href="https://wa.me/5518000000000" target="_blank" rel="noopener">WhatsApp (18) 90000-0000</a> · <a href="https://instagram.com/" target="_blank" rel="noopener">@lojaexemplo</a><br>
+    Loja aberta todos os dias, com live para mostrar as novidades.</p>
+    <button type="button" class="rever" id="btn-rever">Ver a abertura de novo</button>
+  </div>
+</footer>
+
+<div id="barra-sacola" hidden>
+  <span id="barra-sacola-texto"></span>
+  <button type="button" id="btn-ver-sacola">Ver sacola</button>
+</div>
+
+<div id="fundo"></div>
+<aside id="gaveta" role="dialog" aria-modal="true" aria-labelledby="gaveta-titulo">
+  <div class="gaveta-topo">
+    <h2 id="gaveta-titulo">Finalizar compra</h2>
+    <button type="button" class="fechar" id="btn-fechar" aria-label="Fechar">✕</button>
+  </div>
+  <div class="gaveta-corpo" id="gaveta-corpo"></div>
+</aside>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+var PRODUTOS = [
+  {id:"vestido-vermelho", codigo:"LJ-1001", nome:"Vestido longo vermelho", cat:"Vestidos", preco:189.90, img:"assets/produto-1.jpg",
+   alt:"Modelo usando vestido longo vermelho em loja de roupas femininas", desc:"Longo, com manga ampla e caimento que valoriza. O queridinho das lives.",
+   tamanhos:["P","M","G","GG"], estoqueTam:{P:0,M:2,G:1,GG:0}, badge:"Mais pedido"},
+  {id:"conjunto-rosa", codigo:"LJ-1002", nome:"Conjunto rosa de alfaiataria", cat:"Conjuntos", preco:159.90, img:"assets/produto-2.jpg",
+   alt:"Modelo usando conjunto rosa de blusa e calça", desc:"Blusa e calça combinando, tecido leve que não amassa fácil.",
+   tamanhos:["P","M","G"], estoqueTam:{P:2,M:2,G:2}, badge:"Novidade"},
+  {id:"calcinha-renda", codigo:"LJ-1003", nome:"Calcinha de renda preta", cat:"Lingerie", preco:34.90, img:"assets/produto-3.jpg",
+   alt:"Calcinha preta com detalhes em renda", desc:"Renda macia, cós confortável. Leve 3 e pague 2 na loja física.",
+   tamanhos:["P","M","G","GG"], estoqueTam:{P:5,M:6,G:7,GG:0}, badge:""},
+  {id:"blusa-laco", codigo:"LJ-1004", nome:"Blusa rosê com laço nas costas", cat:"Blusas", preco:89.90, img:"assets/produto-4.jpg",
+   alt:"Modelo usando blusa rosê com laço grande nas costas", desc:"O laço nas costas é a assinatura da peça — delicada e marcante.",
+   tamanhos:["P","M","G"], estoqueTam:{P:1,M:2,G:2}, badge:""},
+  {id:"vestido-floral", codigo:"LJ-1005", nome:"Vestido midi floral", cat:"Vestidos", preco:139.90, img:"assets/produto-5.jpg",
+   alt:"Modelo usando vestido midi claro com flores", desc:"Midi florido, manga bufante e cintura marcada. Cara de domingo.",
+   tamanhos:["P","M","G","GG"], estoqueTam:{P:2,M:2,G:2,GG:1}, badge:""},
+  {id:"saia-midi", codigo:"LJ-1006", nome:"Saia midi preta", cat:"Saias e calças", preco:109.90, img:"assets/produto-6.jpg",
+   alt:"Modelo usando saia midi preta", desc:"Cintura alta e tecido fluido: combina com tudo que você já tem.",
+   tamanhos:["P","M","G"], estoqueTam:{P:0,M:2,G:2}, badge:""},
+  {id:"calca-alfaiataria", codigo:"LJ-1007", nome:"Calça de alfaiataria bege", cat:"Saias e calças", preco:149.90, img:"assets/produto-7.jpg",
+   alt:"Modelo usando calça de alfaiataria bege", desc:"Corte reto, cintura alta e bolso de verdade. Trabalho e passeio.",
+   tamanhos:["36","38","40","42","44"], estoqueTam:{"36":0,"38":2,"40":3,"42":2,"44":1}, badge:""},
+  {id:"cropped-rosa", codigo:"LJ-1008", nome:"Cropped rosa canelado", cat:"Blusas", preco:49.90, img:"assets/produto-8.jpg",
+   alt:"Modelo usando cropped rosa", desc:"Canelado que abraça sem apertar. Básico que resolve o look.",
+   tamanhos:["P","M","G"], estoqueTam:{P:4,M:4,G:4}, badge:""}
+];
+
+var estado = {
+  liveLigada: true,
+  destaqueId: "vestido-vermelho",
+  /* Regra de parcelamento definida pela lojista no painel:
+     até "semJuros" parcelas sem juros; acima disso, até "maximo"
+     parcelas, com "taxa" % de juros ao mês sobre os meses extras. */
+  parcelamento: {semJuros:3, maximo:6, taxa:1.99},
+  /* Cupom da loja: a lojista liga/desliga e define código e desconto
+     no painel (botão + modal, no card Configurações da loja). Vale no
+     dia a dia, divulgado no story, com a live ligada ou desligada.
+     Começa desligado. */
+  cupom: {ativo:false, codigo:"STORY10", percentual:10},
+  /* Taxa de entrega em casa + valor a partir do qual a entrega sai
+     grátis (0 = nunca grátis). Retirada na loja é sempre grátis. */
+  entregaConfig: {taxa:10, gratisAcima:200},
+  /* Sacola da cliente: junta várias peças (com tamanho) e paga uma
+     vez só no checkout. Não reserva estoque até pagar ou reservar. */
+  sacola: [],
+  filtro: "Todas",
+  tamanhosSel: {},
+  pedidos: [
+    {id:1041, cliente:"Ana Paula (exemplo)", whatsapp:"(18) 90000-0001", produtoId:"conjunto-rosa", tamanho:"M", qtd:1,
+     itens:[{produtoId:"conjunto-rosa", tamanho:"M", qtd:1, precoUnit:159.90}],
+     subtotal:159.90, descontoPix:8.00, descontoCupom:0, cupom:null, taxaEntrega:0, valor:151.90, tipo:"pago",
+     pagamento:"Pix", pagamentoTipo:"pix", pagamentoDetalhe:"Pix · 5% de desconto aplicado",
+     entrega:"Retirar na loja", entregaTipo:"retirada", endereco:"", entregue:false,
+     origem:"Comprado na loja (fora da live)", criadoEm:Date.now()-12*60*1000, visto:true},
+    {id:1042, cliente:"Juliana (exemplo)", whatsapp:"(18) 90000-0002", produtoId:"vestido-floral", tamanho:"G", qtd:1,
+     itens:[{produtoId:"vestido-floral", tamanho:"G", qtd:1, precoUnit:139.90}],
+     subtotal:139.90, descontoPix:0, descontoCupom:0, cupom:null, taxaEntrega:10, valor:149.90, tipo:"pago",
+     pagamento:"Cartão 3x", pagamentoTipo:"cartao", pagamentoDetalhe:"Cartão de crédito · 3x de R$ 49,97 sem juros",
+     entrega:"Entregar em casa", entregaTipo:"entrega", endereco:"Rua Exemplo, 123 · Centro (endereço de exemplo)", entregue:false,
+     origem:"Comprado na live", criadoEm:Date.now()-5*60*1000, visto:true},
+    {id:1043, cliente:"Fernanda (exemplo)", whatsapp:"(18) 90000-0003", produtoId:"blusa-laco", tamanho:"P", qtd:1,
+     itens:[{produtoId:"blusa-laco", tamanho:"P", qtd:1, precoUnit:89.90}],
+     subtotal:89.90, descontoPix:0, descontoCupom:0, cupom:null, taxaEntrega:0, valor:89.90, tipo:"reserva",
+     pagamento:"Reserva", pagamentoTipo:"reserva", pagamentoDetalhe:"Aguardando pagamento (reserva de 10 minutos)",
+     entrega:"Retirar na loja", entregaTipo:"retirada", endereco:"", entregue:false,
+     origem:"Reservado na loja (fora da live)", criadoEm:Date.now()-3*60*1000, visto:true,
+     expiraEm: Date.now() + 7*60*1000 + 24000}
+  ],
+  proximoPedido: 1044,
+  compra: null
+};
+/* As fotos vêm embutidas no arquivo (data:). Viram endereço curto uma vez só,
+   para a vitrine não reescrever megabytes de texto a cada clique num tamanho. */
+function blobUrl(d){
+  try{
+    if(typeof d!=="string"||d.indexOf("data:")!==0) return d;
+    var i=d.indexOf(","), tipo=d.slice(5,d.indexOf(";")), bin=atob(d.slice(i+1)), n=bin.length, u=new Uint8Array(n);
+    while(n--) u[n]=bin.charCodeAt(n);
+    return URL.createObjectURL(new Blob([u],{type:tipo}));
+  }catch(e){ return d; }
+}
+PRODUTOS.forEach(function(p){ p.img=blobUrl(p.img); });
+PRODUTOS.forEach(function(p){
+  estado.tamanhosSel[p.id] = p.tamanhos.filter(function(t){return (p.estoqueTam[t]||0)>0;})[0] || p.tamanhos[0];
+});
+
+function $(id){return document.getElementById(id);}
+function produto(id){return PRODUTOS.filter(function(p){return p.id===id;})[0];}
+/* ---------- estoque por tamanho ----------
+   Cada peça guarda a quantidade de cada tamanho em estoqueTam.
+   Tamanho com 0 aparece "esgotado" e não dá para comprar, reservar
+   nem pôr na sacola. Pagar baixa o estoque; reservar também segura
+   a peça — se a reserva vencer sem pagar, ela volta sozinha. */
+function estoqueTam(p,t){return (p && p.estoqueTam && p.estoqueTam[t]) || 0;}
+function estoqueTotal(p){
+  return p.tamanhos.reduce(function(s,t){return s+estoqueTam(p,t);},0);
+}
+function textoEstoqueTam(p){
+  return p.tamanhos.map(function(t){
+    var q=estoqueTam(p,t);
+    return q>0 ? t+": "+q : t+" esgotado";
+  }).join(" · ");
+}
+function sincronizarSelecao(p){
+  if(estoqueTam(p,estado.tamanhosSel[p.id])>0) return;
+  var livre=p.tamanhos.filter(function(t){return estoqueTam(p,t)>0;})[0];
+  if(livre) estado.tamanhosSel[p.id]=livre;
+}
+function baixarEstoque(itens){
+  itens.forEach(function(it){
+    var p=produto(it.produtoId);
+    if(p) p.estoqueTam[it.tamanho]=Math.max(0,estoqueTam(p,it.tamanho)-it.qtd);
+  });
+}
+function devolverEstoque(itens){
+  itens.forEach(function(it){
+    var p=produto(it.produtoId);
+    if(p) p.estoqueTam[it.tamanho]=estoqueTam(p,it.tamanho)+it.qtd;
+  });
+}
+function itensDoPedido(x){
+  return (x.itens && x.itens.length) ? x.itens
+    : [{produtoId:x.produtoId, tamanho:x.tamanho, qtd:x.qtd||1}];
+}
+function reais(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+function formatarPercentual(v){
+  return Number(v).toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2});
+}
+/* Copia um texto (código do cupom, texto do story) com reserva para
+   navegadores sem a API de área de transferência. */
+function copiarTexto(texto,aoCopiar,aoFalhar){
+  function reserva(){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=texto; ta.setAttribute("readonly","");
+      ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0,texto.length);
+      var ok=document.execCommand("copy");
+      document.body.removeChild(ta);
+      if(ok) aoCopiar(); else aoFalhar();
+    }catch(e){ aoFalhar(); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(texto).then(aoCopiar,reserva);
+  } else reserva();
+}
+function esc(s){
+  return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function horaDe(ts){
+  return new Date(ts).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+}
+function fazTempo(ts){
+  var min=Math.floor((Date.now()-ts)/60000);
+  if(min<1) return "agora mesmo";
+  if(min===1) return "há 1 minuto";
+  if(min<60) return "há "+min+" minutos";
+  var h=Math.floor(min/60);
+  return h===1 ? "há 1 hora" : "há "+h+" horas";
+}
+/* ---------- aviso de pedido novo ----------
+   Toda compra (na live ou fora dela) e toda reserva entram como
+   "não vistas": selo vermelho no botão do painel, faixa de alerta,
+   título da aba e o pedido destacado — até a lojista marcar como visto. */
+var TITULO_ORIGINAL=document.title;
+function naoVistos(){
+  return estado.pedidos.filter(function(x){return !x.visto;}).length;
+}
+function atualizarAviso(){
+  var n=naoVistos();
+  var selo=$("selo-novos");
+  selo.hidden = n===0;
+  selo.textContent = n;
+  $("nav-painel").setAttribute("aria-label",
+    n===0 ? "Painel da lojista"
+          : "Painel da lojista, "+n+(n===1?" pedido novo não visto":" pedidos novos não vistos"));
+  $("aviso-pedidos").hidden = n===0;
+  $("aviso-titulo").textContent =
+    n===1 ? "Chegou um pedido novo!" : "Chegaram "+n+" pedidos novos!";
+  var pill=$("pill-novos");
+  pill.hidden = n===0;
+  pill.textContent = n===1 ? "1 novo" : n+" novos";
+  document.title = n===0 ? TITULO_ORIGINAL
+    : "("+n+") Pedido novo! — "+TITULO_ORIGINAL;
+}
+function sinoPedido(){
+  try{ if(navigator.vibrate) navigator.vibrate([180,80,180]); }catch(e){}
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC) return;
+    var ctx=sinoPedido.ctx||(sinoPedido.ctx=new AC());
+    if(ctx.state==="suspended") ctx.resume();
+    [880,1174.66].forEach(function(freq,i){
+      var osc=ctx.createOscillator(), ganho=ctx.createGain();
+      osc.type="sine"; osc.frequency.value=freq;
+      var t0=ctx.currentTime+i*0.16;
+      ganho.gain.setValueAtTime(0.0001,t0);
+      ganho.gain.exponentialRampToValueAtTime(0.12,t0+0.02);
+      ganho.gain.exponentialRampToValueAtTime(0.0001,t0+0.35);
+      osc.connect(ganho); ganho.connect(ctx.destination);
+      osc.start(t0); osc.stop(t0+0.4);
+    });
+  }catch(e){}
+}
+/* desconto do Pix: uma só conta para a vitrine e o checkout (sem 1 centavo de diferença) */
+function descontoPix(v){return arredonda2(v*0.05);}
+function pixDe(p){return arredonda2(p.preco-descontoPix(p.preco));}
+
+/* ---------- parcelamento (regra da lojista) ----------
+   Uma única conta para a vitrine, o checkout e o pedido no painel:
+   até "semJuros" parcelas o total é o preço; acima disso entram
+   "taxa"% ao mês sobre cada mês além das parcelas sem juros. */
+function arredonda2(v){return Math.round(Number((v*100).toPrecision(12)))/100;}
+function opcaoParcelamento(base,n,cfg){
+  cfg=cfg||estado.parcelamento;
+  var comJuros = n>cfg.semJuros && cfg.taxa>0;
+  var total, parcela;
+  if(comJuros){
+    total=arredonda2(base*Math.pow(1+cfg.taxa/100,n-cfg.semJuros));
+    parcela=arredonda2(total/n);
+    total=arredonda2(parcela*n); /* total exibido = parcela x meses, sem centavo perdido */
+  } else {
+    total=arredonda2(base);
+    parcela=arredonda2(base/n);
+  }
+  return {n:n, parcela:parcela, total:total, comJuros:comJuros,
+          juros:arredonda2(total-base)};
+}
+function textoOpcao(base,n,cfg){
+  var o=opcaoParcelamento(base,n,cfg);
+  return o.n+"x de "+reais(o.parcela)+
+    (o.comJuros ? " com juros · total "+reais(o.total) : " sem juros");
+}
+/* Linha de parcela mostrada na vitrine (destaque e cards). */
+function linhaParcela(p){
+  var cfg=estado.parcelamento;
+  if(cfg.semJuros>=1){
+    var s=Math.min(cfg.semJuros,cfg.maximo);
+    return s+"x de "+reais(arredonda2(p.preco/s))+" sem juros";
+  }
+  var o=opcaoParcelamento(p.preco,cfg.maximo);
+  return "em até "+o.n+"x de "+reais(o.parcela)+(o.comJuros?" com juros":" sem juros");
+}
+
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("mostra");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove("mostra");},3400);
+}
+
+/* ---------- abertura ----------
+   O vídeo toca UMA vez: sem loop, e ao terminar a loja abre sozinha.
+   O botão "Entrar na loja" continua valendo para pular a abertura. */
+var intro=$("intro"), video={pause:function(){},play:function(){return null},addEventListener:function(){},removeAttribute:function(){},style:{},paused:true,ended:false,duration:0,currentTime:0}, introFechada=false, introTimer=null;
+document.body.style.overflow="hidden";
+function fecharIntro(){
+  if(introFechada) return; introFechada=true;
+  document.body.style.overflow="";
+  clearTimeout(introTimer); introTimer=null;
+  video.removeAttribute("autoplay");
+  try{video.pause();}catch(e){}
+  intro.classList.add("saiu");
+  setTimeout(function(){intro.style.display="none"; try{video.pause();}catch(e){}},750);
+}
+$("btn-entrar").addEventListener("click",fecharIntro);
+introTimer=setTimeout(fecharIntro,2500);
+video.addEventListener("ended",fecharIntro);
+/* Redes de segurança: em alguns celulares o evento "ended" não dispara e o
+   vídeo recomeçava. Se o relógio do vídeo chegar ao fim (ou ele pausar
+   colado no fim), a loja abre do mesmo jeito. */
+function introNoFim(){
+  return video.ended ||
+    (isFinite(video.duration) && video.duration>0 && video.currentTime>=video.duration-0.2);
+}
+video.addEventListener("timeupdate",function(){
+  if(!introFechada && introNoFim()) fecharIntro();
+});
+video.addEventListener("pause",function(){
+  if(!introFechada && video.currentTime>1 && introNoFim()) fecharIntro();
+});
+/* Última rede: um temporizador armado quando o vídeo começa a tocar.
+   Mesmo que nenhum evento de fim chegue, a loja abre logo depois da
+   duração do vídeo — nunca fica reiniciando. */
+video.addEventListener("playing",function(){
+  if(introFechada || introTimer) return;
+  var restante=(isFinite(video.duration) && video.duration>0)
+    ? video.duration-video.currentTime : 12;
+  introTimer=setTimeout(fecharIntro,Math.max(500,(restante+1.2)*1000));
+});
+var semMovimento=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tocarIntro(){
+  if(semMovimento||introFechada) return;
+  if(introNoFim()){ fecharIntro(); return; }
+  video.loop=false;
+  video.muted=true;
+  var p=video.play();
+  if(p&&p.catch) p.catch(function(){});
+}
+if(semMovimento){ video.removeAttribute("autoplay"); video.pause(); }
+else{
+  tocarIntro();
+  video.addEventListener("canplay",function(){ if(video.paused) tocarIntro(); });
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden&&video.paused) tocarIntro();
+  });
+}
+video.addEventListener("error",function(){
+  /* se o vídeo não carregar, a abertura fica com a foto da passarela */
+  intro.style.background="#16030a url() center/cover no-repeat";
+  video.style.display="none";
+},true);
+$("btn-rever").addEventListener("click",function(){
+  introFechada=false; clearTimeout(introTimer); introTimer=null;
+  video.loop=false; video.removeAttribute("loop");
+  intro.style.display="block";
+  document.body.style.overflow="hidden";
+  requestAnimationFrame(function(){intro.classList.remove("saiu");});
+  try{video.currentTime=0; var p=video.play(); if(p&&p.catch)p.catch(function(){});}catch(e){}
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* ---------- navegação ---------- */
+function mostrarPainel(sim){
+  document.body.classList.toggle("modo-painel",sim);
+  $("nav-loja").classList.toggle("ativo",!sim);
+  $("nav-painel").classList.toggle("ativo",sim);
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(sim) renderPainel();
+  renderBarraSacola();
+}
+$("nav-loja").addEventListener("click",function(){mostrarPainel(false);});
+$("nav-painel").addEventListener("click",function(){mostrarPainel(true);});
+
+/* ---------- tamanhos ---------- */
+function htmlTamanhos(p){
+  sincronizarSelecao(p);
+  return '<div class="tamanhos" role="group" aria-label="Tamanho de '+p.nome+'">' +
+    p.tamanhos.map(function(t){
+      var esg=estoqueTam(p,t)<=0;
+      return '<button type="button" data-tam="'+p.id+':'+t+'" '+(esg?"disabled":"")+
+        ' class="'+(estado.tamanhosSel[p.id]===t?"sel":"")+'" aria-pressed="'+(estado.tamanhosSel[p.id]===t)+
+        '" aria-label="Tamanho '+t+(esg?" esgotado":"")+'">'+t+(esg?"<small>esgotado</small>":"")+'</button>';
+    }).join("") + '</div>';
+}
+function ligarTamanhos(raiz){
+  raiz.querySelectorAll("[data-tam]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var partes=b.getAttribute("data-tam").split(":");
+      estado.tamanhosSel[partes[0]]=partes[1];
+      renderDestaque(); renderGrade();
+    });
+  });
+}
+function ligarCompra(raiz){
+  raiz.querySelectorAll("[data-comprar]").forEach(function(b){
+    b.addEventListener("click",function(){abrirCheckout(b.getAttribute("data-comprar"),"compra");});
+  });
+  raiz.querySelectorAll("[data-reservar]").forEach(function(b){
+    b.addEventListener("click",function(){abrirCheckout(b.getAttribute("data-reservar"),"reserva");});
+  });
+  raiz.querySelectorAll("[data-sacola]").forEach(function(b){
+    b.addEventListener("click",function(){adicionarSacola(b.getAttribute("data-sacola"));});
+  });
+}
+
+/* ---------- anúncio do cupom da loja ----------
+   Cupom ativo fica anunciado no topo da loja o tempo todo — a cliente
+   que viu o story reconhece o código e usa no checkout, com a live
+   ligada ou desligada. Desligou o cupom, o anúncio some. */
+function renderBannerCupom(){
+  var banner=$("cupom-loja");
+  if(!banner) return;
+  if(!estado.cupom.ativo){
+    banner.hidden=true;
+    banner.innerHTML="";
+    return;
+  }
+  banner.hidden=false;
+  banner.innerHTML='<div class="wrap"><span><b>Cupom da loja ativo:</b> '+
+    '<b class="codigo-cupom">'+esc(estado.cupom.codigo)+'</b> '+
+    formatarPercentual(estado.cupom.percentual)+'% OFF no checkout — vale a qualquer hora, mesmo sem live.</span>'+
+    '<button type="button" id="btn-copiar-codigo-cupom">Copiar código</button></div>';
+  $("btn-copiar-codigo-cupom").addEventListener("click",function(){
+    copiarTexto(estado.cupom.codigo,
+      function(){toast("Código "+estado.cupom.codigo+" copiado. É só colar no checkout.");},
+      function(){toast("Não deu para copiar — o código é "+estado.cupom.codigo+".");});
+  });
+}
+
+/* ---------- destaque da live ---------- */
+function renderDestaque(){
+  renderBannerCupom();
+  var p=produto(estado.destaqueId);
+  // Live desligada: o destaque some por completo — sem seção, sem selo e
+  // sem etiqueta "Na live agora" — e a cliente vê só a loja normal.
+  if(!estado.liveLigada){
+    $("secao-live").classList.add("oculta");
+    $("destaque").innerHTML="";
+    $("selo-texto").textContent="";
+    return;
+  }
+  $("secao-live").classList.remove("oculta");
+  $("selo-live").classList.remove("desligado");
+  $("selo-texto").textContent = "Ao vivo agora";
+  $("live-titulo").textContent = "A peça que ela está mostrando é esta.";
+  $("live-sub").textContent = "Clicou no link durante a live? Você cai direto na peça da vez — escolhe o tamanho e paga na hora, sem esperar a live acabar e sem perder a sua.";
+  sincronizarSelecao(p);
+  var total=estoqueTotal(p);
+  var semEstoque=total<=0;
+  $("destaque").innerHTML =
+    '<div class="foto"><img src="'+p.img+'" alt="'+p.alt+'">'+
+      '<span class="tag">'+(semEstoque?"Esgotado":"Na live agora")+'</span></div>'+
+    '<div class="info"><h2>'+p.nome+'</h2><p class="desc">'+p.desc+'</p>'+
+      (p.codigo ? '<p class="codigo">Código '+p.codigo+'</p>' : "")+
+      '<div class="preco">'+reais(p.preco)+' <small>no cartão</small></div>'+
+      '<div class="pix-linha">'+reais(pixDe(p))+' no Pix (5% de desconto)</div>'+
+      '<div class="parcela">ou '+linhaParcela(p)+' no cartão</div>'+
+      '<div class="rotulo">Tamanho</div>'+htmlTamanhos(p)+
+      '<p class="estoque">'+(semEstoque
+        ? "Esgotado no momento — todos os tamanhos acabaram."
+        : total<=4 ? "Só restam "+total+" peças no total — na live elas voam."
+        : total+" peças em estoque")+'</p>'+
+      '<p class="estoque-detalhe">'+textoEstoqueTam(p)+'</p>'+
+      '<div class="acoes-compra">'+
+        '<button type="button" class="btn-comprar" data-comprar="'+p.id+'"'+(semEstoque?" disabled":"")+'>'+
+          (semEstoque?"Esgotado":"Comprar agora")+'</button>'+
+        '<button type="button" class="btn-sacola-add" data-sacola="'+p.id+'"'+(semEstoque?" disabled":"")+'>Adicionar à sacola</button>'+
+        '<button type="button" class="btn-reservar" data-reservar="'+p.id+'"'+(semEstoque?" disabled":"")+'>Reservar por 10 min</button>'+
+      '</div></div>';
+  ligarTamanhos($("destaque")); ligarCompra($("destaque"));
+}
+
+/* ---------- catálogo ---------- */
+var CATEGORIAS=["Todas","Vestidos","Conjuntos","Blusas","Saias e calças","Lingerie"];
+function renderFiltros(){
+  $("filtros").innerHTML=CATEGORIAS.map(function(c){
+    return '<button type="button" data-filtro="'+c+'" class="'+(estado.filtro===c?"ativo":"")+'">'+c+'</button>';
+  }).join("");
+  $("filtros").querySelectorAll("[data-filtro]").forEach(function(b){
+    b.addEventListener("click",function(){estado.filtro=b.getAttribute("data-filtro");renderFiltros();renderGrade();});
+  });
+}
+function renderGrade(){
+  var lista=PRODUTOS.filter(function(p){return estado.filtro==="Todas"||p.cat===estado.filtro;});
+  $("grade").innerHTML=lista.map(function(p){
+    // A etiqueta "Na live agora" só existe com a live ligada. Com a live
+    // desligada, o card volta a ser um produto comum da loja (no máximo a
+    // etiqueta normal dele, como "Mais pedido"), sem nenhuma marca de live.
+    sincronizarSelecao(p);
+    var total=estoqueTotal(p);
+    var semEstoque=total<=0;
+    var naLive = estado.liveLigada && p.id===estado.destaqueId;
+    var badge = semEstoque
+      ? '<span class="badge esgotado-badge">Esgotado</span>'
+      : naLive
+        ? '<span class="badge live-badge">Na live agora</span>'
+        : (p.badge ? '<span class="badge">'+p.badge+'</span>' : "");
+    return '<article class="card"><div class="foto"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy">'+badge+'</div>'+
+      '<div class="corpo"><h3>'+p.nome+'</h3>'+
+      (p.codigo ? '<div class="codigo">Código '+p.codigo+'</div>' : "")+
+      '<div class="preco">'+reais(p.preco)+'</div>'+
+      '<div class="pix-linha">'+reais(pixDe(p))+' no Pix</div>'+
+      '<div class="parcela">'+linhaParcela(p)+'</div>'+
+      htmlTamanhos(p)+
+      (semEstoque
+        ? '<div class="estoque-card">Todos os tamanhos esgotados</div>'
+        : total<=3 ? '<div class="estoque-card">Só restam '+total+' peças</div>' : "")+
+      '<div class="acoes-compra">'+
+        '<button type="button" class="btn-comprar" data-comprar="'+p.id+'"'+(semEstoque?" disabled":"")+'>'+
+          (semEstoque?"Esgotado":"Comprar")+'</button>'+
+        '<div class="linha-acoes">'+
+          '<button type="button" class="btn-sacola-add" data-sacola="'+p.id+'"'+(semEstoque?" disabled":"")+'>+ Sacola</button>'+
+          '<button type="button" class="btn-reservar" data-reservar="'+p.id+'"'+(semEstoque?" disabled":"")+'>Reservar</button>'+
+        '</div>'+
+      '</div></div></article>';
+  }).join("");
+  ligarTamanhos($("grade")); ligarCompra($("grade"));
+}
+
+/* ---------- painel ---------- */
+/* Linhas de itens de um pedido (sacola pode ter várias peças) e os
+   extras que a lojista precisa ver: cupom usado e taxa de entrega. */
+function linhasItensPedido(x){
+  return itensDoPedido(x).map(function(it){
+    var p=produto(it.produtoId);
+    var nome=it.nome||(p?p.nome:"Peça");
+    var cod=it.codigo||(p?p.codigo:"");
+    return '<div><b>Peça:</b> '+esc(nome)+(cod?' (cód. '+esc(cod)+')':"")+
+      ' · tamanho '+esc(it.tamanho)+' · '+(it.qtd>1?it.qtd+" peças":"1 peça")+'</div>';
+  }).join("");
+}
+function extrasPedidoHtml(x){
+  var h="";
+  if(x.cupom) h+='<div><b>Cupom:</b> '+esc(x.cupom.codigo)+' ('+formatarPercentual(x.cupom.percentual)+
+    '% de desconto) · − '+reais(x.descontoCupom||0)+'</div>';
+  if(x.entregaTipo==="entrega") h+='<div><b>Taxa de entrega:</b> '+
+    (x.taxaEntrega>0 ? reais(x.taxaEntrega) : "grátis neste pedido")+'</div>';
+  return h;
+}
+/* Compras a entregar: só o que já foi pago e ainda não foi entregue
+   nem retirado, separado por entrega em casa / retirada na loja. */
+function cartaoEntrega(x){
+  var p=produto(x.produtoId);
+  var novo=!x.visto;
+  var paraEntregar=x.entregaTipo==="entrega";
+  var digitos=(x.whatsapp||"").replace(/\D/g,"");
+  var contatoHtml = digitos.length>=10
+    ? ' · <a class="zap" href="https://wa.me/'+(digitos.length>11?digitos:"55"+digitos)+
+      '" target="_blank" rel="noopener">WhatsApp '+esc(x.whatsapp)+'</a>'
+    : "";
+  return '<article class="pedido'+(novo?" novo":"")+'"><img src="'+p.img+'" alt="">'+
+    '<div class="quem"><b>'+esc(x.cliente)+'</b>'+
+    (novo ? '<span class="tag-novo">Pedido novo</span>' : "")+
+    '<span class="meta">Pedido #'+x.id+' · '+esc(x.origem||"")+' · '+horaDe(x.criadoEm)+' ('+fazTempo(x.criadoEm)+')</span>'+
+    '<div class="detalhes">'+
+      linhasItensPedido(x)+
+      '<div><b>Pagamento:</b> '+esc(x.pagamentoDetalhe||x.pagamento)+' · <b>'+reais(x.valor)+'</b></div>'+
+      extrasPedidoHtml(x)+
+      '<div><b>Quem comprou:</b> '+esc(x.cliente)+contatoHtml+'</div>'+
+    '</div>'+
+    (paraEntregar
+      ? '<div class="endereco-box"><b>Entregar em casa:</b><br>'+esc(x.endereco||"Endereço não informado — confirme com a cliente no WhatsApp.")+'</div>'
+      : '<div class="endereco-box"><b>Retirar na loja:</b> a cliente vem buscar aqui.</div>')+
+    '<div class="acoes-entrega">'+
+      (novo ? '<button type="button" class="btn-visto-sec" data-visto="'+x.id+'">Marcar como visto</button>' : "")+
+      '<button type="button" class="btn-entregue" data-entregue="'+x.id+'">'+
+        (paraEntregar ? "Marcar como entregue" : "Marcar como retirado")+'</button>'+
+    '</div></div></article>';
+}
+function renderEntregas(){
+  var pendentes=estado.pedidos.filter(function(x){return x.tipo==="pago" && !x.entregue;});
+  var entregar=pendentes.filter(function(x){return x.entregaTipo==="entrega";}).reverse();
+  var retirar=pendentes.filter(function(x){return x.entregaTipo!=="entrega";}).reverse();
+  var pill=$("pill-entregas");
+  pill.hidden = pendentes.length===0;
+  pill.textContent = pendentes.length===1 ? "1 esperando" : pendentes.length+" esperando";
+  if(!pendentes.length){
+    $("entregas").innerHTML='<div class="vazio">Tudo entregue e retirado por aqui. Quando uma compra for paga — na live ou fora dela — ela aparece nesta lista, do jeito que a cliente escolheu receber.</div>';
+    return;
+  }
+  $("entregas").innerHTML='<div class="entregas-grupos">'+
+    '<div class="grupo-entrega"><h4>Para entregar em casa<span class="conta">'+entregar.length+'</span></h4>'+
+      '<div class="pedidos">'+(entregar.length ? entregar.map(cartaoEntrega).join("")
+        : '<div class="vazio">Nenhuma entrega esperando.</div>')+'</div></div>'+
+    '<div class="grupo-entrega"><h4>Para retirar na loja<span class="conta">'+retirar.length+'</span></h4>'+
+      '<div class="pedidos">'+(retirar.length ? retirar.map(cartaoEntrega).join("")
+        : '<div class="vazio">Nenhuma retirada esperando.</div>')+'</div></div>'+
+    '</div>';
+  $("entregas").querySelectorAll("[data-visto]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var ped=estado.pedidos.filter(function(x){return String(x.id)===b.getAttribute("data-visto");})[0];
+      if(ped) ped.visto=true;
+      renderPainel();
+      toast("Pedido marcado como visto. Ele continua aqui até entregar ou retirar.");
+    });
+  });
+  $("entregas").querySelectorAll("[data-entregue]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var ped=estado.pedidos.filter(function(x){return String(x.id)===b.getAttribute("data-entregue");})[0];
+      if(!ped) return;
+      ped.entregue=true; ped.entregueEm=Date.now(); ped.visto=true;
+      renderPainel();
+      toast(ped.entregaTipo==="entrega"
+        ? "Pedido #"+ped.id+" marcado como entregue. Saiu da lista de entregas."
+        : "Pedido #"+ped.id+" marcado como retirado. Saiu da lista de retiradas.");
+    });
+  });
+}
+/* Card Produtos: lista das peças da loja com preço e estoque por
+   tamanho, para a lojista acompanhar sem sair do painel. */
+function renderListaProdutos(){
+  $("lista-produtos").innerHTML=PRODUTOS.map(function(p){
+    var total=estoqueTotal(p);
+    var naLive=estado.liveLigada && p.id===estado.destaqueId;
+    var selo = total<=0 ? '<span class="selo-peca esgotada">Esgotado</span>'
+      : naLive ? '<span class="selo-peca">Na live agora</span>' : "";
+    return '<div class="produto-linha"><img src="'+p.img+'" alt="">'+
+      '<div class="info"><b>'+esc(p.nome)+'</b>'+
+      '<small>'+esc(p.cat)+(p.codigo?' · cód. '+esc(p.codigo):"")+'</small>'+
+      '<small class="estoque-linha">'+total+(total===1?" peça":" peças")+' · '+textoEstoqueTam(p)+'</small></div>'+
+      '<div class="preco-linha"><b>'+reais(p.preco)+'</b>'+selo+'</div></div>';
+  }).join("");
+}
+/* Resumo curto de cada card fechado: só o essencial para a lojista
+   saber como está sem abrir — live ligada/desligada, pedidos novos,
+   quantas peças, parcelamento e entrega atuais. */
+function atualizarResumosCards(){
+  if(!$("resumo-card-live")) return;
+  var p=produto(estado.destaqueId);
+  var resumoLive=$("resumo-card-live");
+  resumoLive.textContent = estado.liveLigada
+    ? "Live ligada"+(p?" · mostrando "+p.nome:"")
+    : "Live desligada";
+  resumoLive.classList.toggle("live-ligada",estado.liveLigada);
+
+  var novos=naoVistos();
+  var esperando=estado.pedidos.filter(function(x){return x.tipo==="pago" && !x.entregue;}).length;
+  var reservas=estado.pedidos.filter(function(x){return x.tipo==="reserva";}).length;
+  $("resumo-card-pedidos").textContent =
+    (novos ? novos+(novos===1?" pedido novo":" pedidos novos") : "Nenhum pedido novo")+
+    " · "+(esperando ? esperando+(esperando===1?" compra a entregar":" compras a entregar")
+                      : "nada a entregar")+
+    (reservas ? " · "+reservas+(reservas===1?" reserva ativa":" reservas ativas") : "");
+
+  var esgotadas=PRODUTOS.filter(function(x){return estoqueTotal(x)<=0;}).length;
+  $("resumo-card-produtos").textContent =
+    PRODUTOS.length+(PRODUTOS.length===1?" peça na loja":" peças na loja")+
+    (esgotadas ? " · "+esgotadas+(esgotadas===1?" esgotada":" esgotadas") : "");
+
+  var cfg=estado.parcelamento, ent=estado.entregaConfig;
+  $("resumo-card-config").textContent =
+    (estado.cupom.ativo
+      ? "Cupom "+estado.cupom.codigo+" ligado · "
+      : "Sem cupom ativo · ")+
+    (cfg.semJuros>=cfg.maximo || cfg.taxa<=0
+      ? "Até "+cfg.maximo+"x sem juros"
+      : cfg.semJuros>=1 ? "Até "+cfg.semJuros+"x sem juros"
+                        : "Até "+cfg.maximo+"x com juros")+
+    " · "+(ent.taxa<=0 ? "entrega grátis" : "entrega "+reais(ent.taxa));
+}
+/* ---------- busca da peça da live ----------
+   Com milhares de produtos, listar tudo no card Live não funciona:
+   a lojista digita o nome ou o código, só os resultados aparecem e
+   ela toca na peça para virar o destaque. A peça que está na live
+   agora fica sempre visível acima da busca. */
+function normalizarBusca(s){
+  return String(s||"").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g," ").trim();
+}
+function renderPecaLiveAtual(){
+  var caixa=$("peca-live-atual");
+  if(!caixa) return;
+  var p=produto(estado.destaqueId);
+  if(!p){ caixa.innerHTML=""; return; }
+  caixa.classList.toggle("desligada",!estado.liveLigada);
+  caixa.innerHTML='<img src="'+p.img+'" alt="">'+
+    '<div class="info"><span class="selo">'+
+      (estado.liveLigada ? "● Na live agora" : "Live desligada · última peça mostrada")+'</span>'+
+    '<span class="nome">'+esc(p.nome)+'</span>'+
+    '<small>'+reais(p.preco)+(p.codigo?' · cód. '+esc(p.codigo):"")+
+      ' · '+estoqueTotal(p)+' em estoque</small></div>';
+}
+function buscarPecasLive(termo){
+  var busca=normalizarBusca(termo);
+  if(!busca) return [];
+  var palavras=busca.split(" ");
+  var codigoBusca=busca.replace(/ /g,"");
+  return PRODUTOS.map(function(p){
+    var nome=normalizarBusca(p.nome);
+    var codigo=normalizarBusca(p.codigo||"").replace(/ /g,"");
+    var bate=palavras.every(function(pal){
+      return nome.indexOf(pal)>=0 || codigo.indexOf(pal)>=0;
+    });
+    if(!bate) return null;
+    /* Código exato primeiro, depois código começando igual,
+       depois nome começando igual — o resto em ordem alfabética. */
+    var peso = codigo && codigo===codigoBusca ? 0
+      : codigo && codigo.indexOf(codigoBusca)===0 ? 1
+      : nome.indexOf(busca)===0 ? 2 : 3;
+    return {p:p,peso:peso};
+  }).filter(Boolean)
+    .sort(function(a,b){
+      return a.peso-b.peso || a.p.nome.localeCompare(b.p.nome,"pt-BR");
+    })
+    .map(function(x){return x.p;});
+}
+var LIMITE_RESULTADOS_LIVE=12;
+function renderBuscaLive(){
+  var campo=$("busca-live"), caixa=$("escolha"), status=$("busca-live-status");
+  if(!campo||!caixa||!status) return;
+  var termo=campo.value.trim();
+  $("btn-limpar-busca-live").hidden=!termo;
+  if(!termo){
+    caixa.innerHTML="";
+    status.innerHTML="Digite o nome ou o código da peça que você vai mostrar — os resultados aparecem aqui embaixo.";
+    return;
+  }
+  var achadas=buscarPecasLive(termo);
+  if(!achadas.length){
+    caixa.innerHTML='<div class="vazio">Nenhuma peça encontrada para “'+esc(termo)+'”. Confira o nome ou o código e tente de novo.</div>';
+    status.textContent="";
+    return;
+  }
+  var mostradas=achadas.slice(0,LIMITE_RESULTADOS_LIVE);
+  status.innerHTML="<b>"+achadas.length+(achadas.length===1?" peça encontrada":" peças encontradas")+"</b>"+
+    (achadas.length>mostradas.length
+      ? " — mostrando as primeiras "+mostradas.length+". Digite mais um pouco para afinar."
+      : " — toque na peça para ela entrar na live.");
+  caixa.innerHTML=mostradas.map(function(p){
+    var naLive = estado.liveLigada && p.id===estado.destaqueId;
+    return '<button type="button" data-destaque="'+p.id+'" class="'+(naLive?"sel":"")+'">'+
+      '<img src="'+p.img+'" alt=""><span>'+(naLive?'<span class="na-live">● NA LIVE AGORA</span>':"")+esc(p.nome)+
+      '<small>'+reais(p.preco)+(p.codigo?' · cód. '+esc(p.codigo):"")+' · '+estoqueTotal(p)+' em estoque</small></span></button>';
+  }).join("");
+  caixa.querySelectorAll("[data-destaque]").forEach(function(b){
+    b.addEventListener("click",function(){
+      escolherPecaLive(b.getAttribute("data-destaque"));
+    });
+  });
+}
+function escolherPecaLive(id){
+  estado.destaqueId=id;
+  if(!estado.liveLigada) estado.liveLigada=true;
+  /* Escolheu, a busca limpa: o card volta a mostrar só a peça atual. */
+  $("busca-live").value="";
+  renderDestaque(); renderGrade(); renderPainel();
+  toast("Agora a live está mostrando: "+produto(estado.destaqueId).nome);
+}
+$("busca-live").addEventListener("input",renderBuscaLive);
+$("busca-live").addEventListener("keydown",function(ev){
+  if(ev.key==="Escape" && this.value){
+    this.value=""; renderBuscaLive();
+  } else if(ev.key==="Enter"){
+    ev.preventDefault();
+    var primeira=$("escolha").querySelector("[data-destaque]");
+    if(primeira) escolherPecaLive(primeira.getAttribute("data-destaque"));
+  }
+});
+$("btn-limpar-busca-live").addEventListener("click",function(){
+  $("busca-live").value="";
+  renderBuscaLive();
+  $("busca-live").focus();
+});
+function renderPainel(){
+  atualizarResumosCards();
+  $("estado-live").textContent = estado.liveLigada ? "Live ligada" : "Live desligada";
+  var btn=$("btn-live");
+  btn.textContent = estado.liveLigada ? "Desligar" : "Ligar a live";
+  btn.classList.toggle("ligado",estado.liveLigada);
+  btn.setAttribute("aria-pressed",String(estado.liveLigada));
+
+  var pagos=estado.pedidos.filter(function(x){return x.tipo==="pago";});
+  var reservas=estado.pedidos.filter(function(x){return x.tipo==="reserva";});
+  $("num-pedidos").textContent=pagos.length;
+  $("num-reservas").textContent=reservas.length;
+  $("num-valor").textContent=reais(pagos.reduce(function(s,x){return s+x.valor;},0));
+
+  $("btn-simular").textContent = estado.liveLigada
+    ? "Ver como a cliente vê ao clicar no link da live"
+    : "Ver a loja como a cliente vê (sem live)";
+  renderPecaLiveAtual();
+  renderBuscaLive();
+
+  atualizarAviso();
+  renderConfigParcelas();
+  renderConfigExtras();
+  renderEntregas();
+  renderListaProdutos();
+  if(!estado.pedidos.length){
+    $("pedidos").innerHTML='<div class="vazio">Nenhum pedido ainda. Quando uma cliente comprar ou reservar — na live ou fora dela — aparece aqui com aviso.</div>';
+    return;
+  }
+  $("pedidos").innerHTML=estado.pedidos.slice().reverse().map(function(x){
+    var p=produto(x.produtoId);
+    var novo=!x.visto;
+    var estadoHtml = x.tipo==="pago" ? '<span class="estado pago">Pago · '+esc(x.pagamento)+'</span>'
+      : x.tipo==="reserva" ? '<span class="estado reserva">Reserva · <span data-contagem="'+x.id+'">--:--</span></span>'
+      : x.tipo==="cancelada" ? '<span class="estado expirada">Reserva cancelada</span>'
+      : '<span class="estado expirada">Reserva vencida</span>';
+    var digitos=(x.whatsapp||"").replace(/\D/g,"");
+    var contatoHtml = digitos.length>=10
+      ? '<a class="zap" href="https://wa.me/'+(digitos.length>11?digitos:"55"+digitos)+
+        '" target="_blank" rel="noopener">'+esc(x.whatsapp)+' (chamar no WhatsApp)</a>'
+      : (x.whatsapp ? esc(x.whatsapp) : "não informado");
+    return '<article class="pedido'+(novo?" novo":"")+'"><img src="'+p.img+'" alt="">'+
+      '<div class="quem"><b>'+esc(x.cliente)+'</b>'+
+      (novo ? '<span class="tag-novo">'+(x.tipo==="reserva"?"Reserva nova":"Pedido novo")+'</span>' : "")+
+      '<span class="meta">Pedido #'+x.id+' · '+esc(x.origem||"")+'</span>'+
+      '<div class="detalhes">'+
+        linhasItensPedido(x)+
+        '<div><b>Pagamento:</b> '+esc(x.pagamentoDetalhe||x.pagamento)+'</div>'+
+        extrasPedidoHtml(x)+
+        '<div><b>Quem comprou:</b> '+esc(x.cliente)+' · <b>WhatsApp:</b> '+contatoHtml+'</div>'+
+        '<div><b>Entrega:</b> '+esc(x.entrega||"Retirar na loja")+
+          (x.entregaTipo==="entrega" && x.endereco ? ' — '+esc(x.endereco) : "")+
+          (x.entregue ? ' · <b>'+(x.entregaTipo==="entrega"?"entregue":"retirado")+' às '+horaDe(x.entregueEm)+'</b>' : "")+'</div>'+
+        '<div><b>Horário:</b> '+horaDe(x.criadoEm)+' ('+fazTempo(x.criadoEm)+')</div>'+
+      '</div></div>'+
+      '<div class="lado">'+estadoHtml+
+        '<span class="rotulo-valor">Valor total</span><span class="valor">'+reais(x.valor)+'</span>'+
+        (novo ? '<button type="button" class="btn-visto" data-visto="'+x.id+'">Marcar como visto</button>' : "")+
+        (x.tipo==="reserva" ? '<button type="button" class="btn-reserva-pagar" data-reserva-paga="'+x.id+'">Confirmar pagamento</button>'+
+          '<button type="button" class="btn-reserva-cancelar" data-reserva-cancela="'+x.id+'">Cancelar reserva</button>' : "")+
+      '</div></article>';
+  }).join("");
+  $("pedidos").querySelectorAll("[data-visto]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var ped=estado.pedidos.filter(function(x){return String(x.id)===b.getAttribute("data-visto");})[0];
+      if(ped) ped.visto=true;
+      renderPainel();
+      toast(naoVistos()===0
+        ? "Pronto: nenhum pedido novo esperando. Você viu todos."
+        : "Pedido marcado como visto. Ainda restam "+naoVistos()+" novo(s).");
+    });
+  });
+  function pedidoPorId(v){return estado.pedidos.filter(function(x){return String(x.id)===v;})[0];}
+  $("pedidos").querySelectorAll("[data-reserva-paga]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var ped=pedidoPorId(b.getAttribute("data-reserva-paga"));
+      if(!ped || ped.tipo!=="reserva") return;
+      /* o estoque já estava segurado pela reserva: só muda o estado do pedido */
+      ped.tipo="pago"; ped.pagamento="Pix"; ped.pagamentoTipo="pix";
+      ped.pagamentoDetalhe="Pix · pagamento confirmado pela lojista"; ped.visto=true;
+      renderPainel();
+      toast("Reserva #"+ped.id+" paga. Ela passou para a lista de compras a entregar.");
+    });
+  });
+  $("pedidos").querySelectorAll("[data-reserva-cancela]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var ped=pedidoPorId(b.getAttribute("data-reserva-cancela"));
+      if(!ped || ped.tipo!=="reserva") return;
+      ped.tipo="cancelada"; ped.visto=true;
+      if(!ped.estoqueDevolvido){ devolverEstoque(itensDoPedido(ped)); ped.estoqueDevolvido=true; }
+      renderDestaque(); renderGrade(); renderPainel();
+      toast("Reserva #"+ped.id+" cancelada: as peças voltaram para o estoque.");
+    });
+  });
+  atualizarContagens();
+}
+/* Cards do painel: fechados mostram só título e resumo curto;
+   tocar no cabeçalho abre as informações, tocar de novo fecha.
+   Cada card abre e fecha sozinho, sem mexer nos outros. */
+document.querySelectorAll(".painel-card-toggle").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var corpo=$(btn.getAttribute("aria-controls"));
+    var abrir=corpo.hidden;
+    corpo.hidden=!abrir;
+    btn.setAttribute("aria-expanded",String(abrir));
+    btn.closest(".painel-card").classList.toggle("aberto",abrir);
+  });
+});
+$("btn-marcar-todos").addEventListener("click",function(){
+  estado.pedidos.forEach(function(x){x.visto=true;});
+  renderPainel();
+  toast("Todos os pedidos marcados como vistos.");
+});
+$("btn-live").addEventListener("click",function(){
+  estado.liveLigada=!estado.liveLigada;
+  renderDestaque(); renderGrade(); renderPainel();
+  toast(estado.liveLigada ? "Live ligada: a peça em destaque já está na vitrine." : "Live desligada: o destaque sumiu e a cliente vê só a loja normal.");
+});
+$("btn-simular").addEventListener("click",function(){
+  mostrarPainel(false);
+  setTimeout(function(){
+    if(estado.liveLigada){
+      $("destaque").scrollIntoView({behavior:"smooth",block:"center"});
+      toast("É assim que a cliente chega: direto na peça da live.");
+    } else {
+      window.scrollTo({top:0,behavior:"smooth"});
+      toast("Live desligada: a cliente vê só a loja normal, sem peça em destaque.");
+    }
+  },60);
+});
+
+/* ---------- configuração de parcelamento (painel) ----------
+   A lojista muda os três números e a regra vale na hora: vitrine,
+   checkout e pedidos passam a usar a nova conta, sem ela calcular nada. */
+function taxaTexto(taxa){
+  return taxa.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+function textoPreviaParcelas(cfg){
+  cfg=cfg||estado.parcelamento;
+  var exemplo=200;
+  var maior=opcaoParcelamento(exemplo,cfg.maximo,cfg);
+  var cabeca="Numa compra de <b>"+reais(exemplo)+"</b>, a cliente vê: ";
+  if(cfg.semJuros>=cfg.maximo || cfg.taxa<=0){
+    return cabeca+"<b>todas as parcelas sem juros</b> — até <b>"+textoOpcao(exemplo,cfg.maximo,cfg)+
+      "</b>, total de "+reais(exemplo)+".";
+  }
+  if(cfg.semJuros>=1){
+    return cabeca+"até <b>"+textoOpcao(exemplo,cfg.semJuros,cfg)+"</b>; "+
+      "se ela quiser mais prazo, até <b>"+textoOpcao(exemplo,cfg.maximo,cfg)+"</b> "+
+      "("+reais(maior.juros)+" de juros, a "+taxaTexto(cfg.taxa)+"% ao mês).";
+  }
+  return cabeca+"<b>todas as parcelas com juros</b> de "+taxaTexto(cfg.taxa)+"% ao mês — "+
+    "em "+cfg.maximo+"x fica <b>"+textoOpcao(exemplo,cfg.maximo,cfg)+"</b> "+
+    "("+reais(maior.juros)+" de juros).";
+}
+/* Na página fica só o botão com a regra atual resumida embaixo;
+   os campos moram no modal, igual ao de adicionar peça. */
+function renderConfigParcelas(){
+  var cfg=estado.parcelamento;
+  $("resumo-parcelas-atual").innerHTML = cfg.semJuros>=cfg.maximo || cfg.taxa<=0
+    ? "Agora: até <b>"+cfg.maximo+"x sem juros</b> no cartão."
+    : cfg.semJuros>=1
+      ? "Agora: até <b>"+cfg.semJuros+"x sem juros</b> · até <b>"+cfg.maximo+"x</b> com juros de "+taxaTexto(cfg.taxa)+"% ao mês."
+      : "Agora: até <b>"+cfg.maximo+"x</b>, todas com juros de "+taxaTexto(cfg.taxa)+"% ao mês.";
+  atualizarResumosCards();
+}
+function lerConfigParcelas(){
+  var semJuros=parseInt($("cfg-sem-juros").value,10);
+  var maximo=parseInt($("cfg-max-parcelas").value,10);
+  var taxa=parseFloat(String($("cfg-taxa").value).replace(/\s/g,"").replace(",","."));
+  if(isNaN(semJuros)||isNaN(maximo)||isNaN(taxa)) return null;
+  maximo=Math.max(1,Math.min(12,maximo));
+  semJuros=Math.max(0,Math.min(12,semJuros));
+  if(semJuros>maximo) semJuros=maximo;
+  taxa=Math.max(0,Math.min(20,arredonda2(taxa)));
+  return {semJuros:semJuros,maximo:maximo,taxa:taxa};
+}
+/* Modal do parcelamento: mexer nos campos só muda a prévia aqui dentro;
+   a regra da loja só troca ao tocar em "Salvar parcelamento".
+   Fechar sem salvar descarta o que foi digitado. */
+function abrirModalParcelas(){
+  var cfg=estado.parcelamento;
+  $("cfg-sem-juros").value=cfg.semJuros;
+  $("cfg-max-parcelas").value=cfg.maximo;
+  $("cfg-taxa").value=taxaTexto(cfg.taxa);
+  $("erro-parcelas").textContent="";
+  $("previa-parcelas").innerHTML=textoPreviaParcelas();
+  $("modal-parcelas").hidden=false;
+  document.body.style.overflow="hidden";
+  $("modal-parcelas").querySelector(".modal-caixa").scrollTop=0;
+  $("modal-parcelas").querySelector(".modal-caixa").focus({preventScroll:true});
+}
+function fecharModalParcelas(){
+  if($("modal-parcelas").hidden) return;
+  $("modal-parcelas").hidden=true;
+  document.body.style.overflow="";
+  $("btn-parcelas").focus({preventScroll:true});
+}
+$("btn-parcelas").addEventListener("click",abrirModalParcelas);
+$("btn-fechar-parcelas").addEventListener("click",fecharModalParcelas);
+$("modal-parcelas").addEventListener("click",function(e){
+  if(e.target===this) fecharModalParcelas();
+});
+["cfg-sem-juros","cfg-max-parcelas","cfg-taxa"].forEach(function(id){
+  $(id).addEventListener("input",function(){
+    var cfg=lerConfigParcelas();
+    if(!cfg){
+      $("erro-parcelas").textContent="Preencha os três números para a conta funcionar — ex.: 3 sem juros, máximo 6, juros de 1,99% ao mês.";
+      return;
+    }
+    $("erro-parcelas").textContent="";
+    $("previa-parcelas").innerHTML=textoPreviaParcelas(cfg);
+  });
+});
+$("form-parcelas").addEventListener("submit",function(e){
+  e.preventDefault();
+  var erro=$("erro-parcelas");
+  var semJuros=parseInt($("cfg-sem-juros").value,10);
+  var maximo=parseInt($("cfg-max-parcelas").value,10);
+  var taxa=parseFloat(String($("cfg-taxa").value).replace(/\s/g,"").replace(",","."));
+  if(isNaN(semJuros)||semJuros<0||semJuros>12){
+    erro.textContent="Parcelas sem juros: coloque um número de 0 a 12 — ex.: 3 para até 3x sem juros, ou 0 se todas tiverem juros.";
+    $("cfg-sem-juros").focus(); return;
+  }
+  if(isNaN(maximo)||maximo<1||maximo>12){
+    erro.textContent="Máximo de parcelas: coloque um número de 1 a 12 — ex.: 6 ou 10.";
+    $("cfg-max-parcelas").focus(); return;
+  }
+  if(semJuros>maximo){
+    erro.textContent="As parcelas sem juros ("+semJuros+"x) não podem ser mais que o máximo de parcelas ("+maximo+"x). Aumente o máximo ou diminua as sem juros.";
+    $("cfg-max-parcelas").focus(); return;
+  }
+  if(isNaN(taxa)||taxa<0||taxa>20){
+    erro.textContent="Juros ao mês: coloque a taxa em %, ex.: 1,99. Se não quiser cobrar juros, coloque 0.";
+    $("cfg-taxa").focus(); return;
+  }
+  var cfg={semJuros:semJuros,maximo:maximo,taxa:arredonda2(taxa)};
+  estado.parcelamento=cfg;
+  renderConfigParcelas();
+  renderDestaque(); renderGrade();
+  fecharModalParcelas();
+  toast(cfg.semJuros>=cfg.maximo || cfg.taxa<=0
+    ? "Parcelamento atualizado: até "+cfg.maximo+"x, tudo sem juros."
+    : cfg.semJuros>=1
+      ? "Parcelamento atualizado: até "+cfg.semJuros+"x sem juros e até "+cfg.maximo+"x com juros de "+taxaTexto(cfg.taxa)+"% ao mês."
+      : "Parcelamento atualizado: até "+cfg.maximo+"x, todas com juros de "+taxaTexto(cfg.taxa)+"% ao mês.");
+});
+
+/* ---------- cupom da loja, taxa de entrega e relatório do dia ----------
+   Regra do painel: tudo entra como botão que abre modal. Na página
+   fica só o botão com a regra atual resumida embaixo. */
+function abrirModalGenerico(id){
+  $(id).hidden=false;
+  document.body.style.overflow="hidden";
+  var caixa=$(id).querySelector(".modal-caixa");
+  caixa.scrollTop=0;
+  caixa.focus({preventScroll:true});
+}
+function fecharModalGenerico(id,btnId){
+  if($(id).hidden) return;
+  $(id).hidden=true;
+  document.body.style.overflow="";
+  if(btnId) $(btnId).focus({preventScroll:true});
+}
+function dadosRelatorioHoje(){
+  var hoje=new Date();
+  function mesmoDia(ts){
+    var d=new Date(ts);
+    return d.getFullYear()===hoje.getFullYear() &&
+           d.getMonth()===hoje.getMonth() && d.getDate()===hoje.getDate();
+  }
+  var pagos=estado.pedidos.filter(function(x){return x.tipo==="pago" && mesmoDia(x.criadoEm);});
+  function soma(lista){return lista.reduce(function(s,x){return s+x.valor;},0);}
+  var pix=pagos.filter(function(x){return x.pagamentoTipo==="pix" || x.pagamento==="Pix";});
+  var cartao=pagos.filter(function(x){
+    return x.pagamentoTipo==="cartao" || /^Cartão/.test(x.pagamento||"");
+  });
+  return {
+    pagos:pagos, total:soma(pagos),
+    pix:pix, pixTotal:soma(pix),
+    cartao:cartao, cartaoTotal:soma(cartao),
+    ticket:pagos.length ? soma(pagos)/pagos.length : 0,
+    pecas:pagos.reduce(function(s,x){return s+(x.qtd||1);},0),
+    reservasAtivas:estado.pedidos.filter(function(x){return x.tipo==="reserva";}).length,
+    descontoCupom:pagos.reduce(function(s,x){return s+(x.descontoCupom||0);},0),
+    taxasEntrega:pagos.reduce(function(s,x){return s+(x.taxaEntrega||0);},0)
+  };
+}
+function renderConfigExtras(){
+  var cup=estado.cupom, ent=estado.entregaConfig, rel=dadosRelatorioHoje();
+  $("resumo-cupom-atual").innerHTML = cup.ativo
+    ? "Agora: cupom <b>"+esc(cup.codigo)+"</b> ligado · <b>"+formatarPercentual(cup.percentual)+"% de desconto</b> — anunciado na loja e valendo no checkout a qualquer hora, com a live ligada ou desligada."
+    : "Agora: nenhum cupom ativo. Ligue aqui para lançar no story ou anunciar na live.";
+  $("resumo-entrega-atual").innerHTML = ent.taxa<=0
+    ? "Agora: entrega em casa <b>grátis</b> para todo mundo."
+    : "Agora: entrega em casa <b>"+reais(ent.taxa)+"</b>"+
+      (ent.gratisAcima>0 ? " · <b>grátis</b> em pedidos a partir de <b>"+reais(ent.gratisAcima)+"</b>." : ".");
+  $("resumo-relatorio-atual").innerHTML = rel.pagos.length
+    ? "Hoje até agora: <b>"+rel.pagos.length+(rel.pagos.length===1?" pedido":" pedidos")+
+      "</b> · <b>"+reais(rel.total)+"</b> vendidos."
+    : "Hoje ainda não teve venda paga. Toque para ver o relatório.";
+  atualizarResumosCards();
+}
+
+/* --- cupom --- */
+var cupomLigadoTemp=false;
+function pintarToggleCupom(){
+  var ligado=$("cupom-ligado"), desligado=$("cupom-desligado");
+  ligado.classList.toggle("sel",cupomLigadoTemp);
+  ligado.setAttribute("aria-pressed",String(cupomLigadoTemp));
+  desligado.classList.toggle("sel",!cupomLigadoTemp);
+  desligado.classList.toggle("desligado-sel",!cupomLigadoTemp);
+  desligado.setAttribute("aria-pressed",String(!cupomLigadoTemp));
+}
+/* Texto pronto para a lojista copiar e postar no story. Ele se monta
+   sozinho a partir do código e do percentual que ela digitou. */
+var textoDivulgacaoAtual="";
+function textoDivulgacaoCupom(codigo,pct){
+  return "Use o cupom "+codigo+" e ganhe "+formatarPercentual(pct)+
+    "% OFF no site da loja — é só digitar o código no checkout!";
+}
+function previaCupom(){
+  var codigo=$("cfg-cupom-codigo").value.trim().toUpperCase().replace(/\s+/g,"");
+  var pct=parseFloat(String($("cfg-cupom-percentual").value).replace(",","."));
+  var valido=/^[A-Z0-9]{3,20}$/.test(codigo) && !isNaN(pct) && pct>0 && pct<=90;
+  textoDivulgacaoAtual = valido ? textoDivulgacaoCupom(codigo,pct) : "";
+  $("texto-divulgacao-cupom").textContent = valido
+    ? textoDivulgacaoAtual
+    : "Preencha o código e o desconto aqui em cima que o texto do story aparece pronto aqui.";
+  $("btn-copiar-story").disabled=!valido;
+  if(!cupomLigadoTemp){
+    $("previa-cupom").innerHTML="Com o cupom <b>desligado</b>, ninguém consegue aplicar desconto — "+
+      "nem quem viu o código no story. Ligue e salve quando for divulgar.";
+    return;
+  }
+  if(!valido){
+    $("previa-cupom").innerHTML="Preencha o código e o desconto para ver como fica para a cliente.";
+    return;
+  }
+  $("previa-cupom").innerHTML="Você divulga no story (ou anuncia na live): <b>"+esc(codigo)+"</b>. "+
+    "Numa compra de <b>"+reais(200)+"</b> em peças, a cliente digita o código no checkout e paga "+
+    "<b>"+reais(200*(1-pct/100))+"</b> nas peças ("+reais(200*pct/100)+" de desconto), "+
+    "antes do desconto do Pix e da taxa de entrega. Vale a qualquer hora, com a live ligada ou desligada.";
+}
+function abrirModalCupom(){
+  cupomLigadoTemp=estado.cupom.ativo;
+  $("cfg-cupom-codigo").value=estado.cupom.codigo;
+  $("cfg-cupom-percentual").value=String(estado.cupom.percentual).replace(".",",");
+  $("erro-cupom").textContent="";
+  pintarToggleCupom(); previaCupom();
+  abrirModalGenerico("modal-cupom");
+}
+$("btn-cupom").addEventListener("click",abrirModalCupom);
+$("btn-fechar-cupom").addEventListener("click",function(){fecharModalGenerico("modal-cupom","btn-cupom");});
+$("modal-cupom").addEventListener("click",function(e){
+  if(e.target===this) fecharModalGenerico("modal-cupom","btn-cupom");
+});
+$("cupom-ligado").addEventListener("click",function(){cupomLigadoTemp=true; pintarToggleCupom(); previaCupom();});
+$("cupom-desligado").addEventListener("click",function(){cupomLigadoTemp=false; pintarToggleCupom(); previaCupom();});
+["cfg-cupom-codigo","cfg-cupom-percentual"].forEach(function(id){
+  $(id).addEventListener("input",previaCupom);
+});
+$("btn-copiar-story").addEventListener("click",function(){
+  if(!textoDivulgacaoAtual){
+    toast("Preencha o código e o desconto para montar o texto do story.");
+    return;
+  }
+  var btn=this;
+  var codigo=$("cfg-cupom-codigo").value.trim().toUpperCase().replace(/\s+/g,"");
+  var pct=parseFloat(String($("cfg-cupom-percentual").value).replace(",","."));
+  var jaValendo=estado.cupom.ativo && estado.cupom.codigo===codigo &&
+    estado.cupom.percentual===arredonda2(pct);
+  copiarTexto(textoDivulgacaoAtual,function(){
+    btn.textContent="Texto copiado!";
+    setTimeout(function(){btn.textContent="Copiar texto do story";},2200);
+    toast(jaValendo
+      ? "Texto copiado! É só colar no story do Instagram."
+      : "Texto copiado! Salve com o cupom ligado para o código valer no site, e cole no story.");
+  },function(){
+    toast("Não deu para copiar — selecione o texto na tela e copie na mão.");
+  });
+});
+$("form-cupom").addEventListener("submit",function(e){
+  e.preventDefault();
+  var erro=$("erro-cupom");
+  var codigo=$("cfg-cupom-codigo").value.trim().toUpperCase().replace(/\s+/g,"");
+  var pct=parseFloat(String($("cfg-cupom-percentual").value).replace(/\s/g,"").replace(",","."));
+  if(cupomLigadoTemp){
+    if(!/^[A-Z0-9]{3,20}$/.test(codigo)){
+      erro.textContent="Código do cupom: use de 3 a 20 letras e números, sem espaços — ex.: STORY10.";
+      $("cfg-cupom-codigo").focus(); return;
+    }
+    if(isNaN(pct)||pct<=0||pct>90){
+      erro.textContent="Desconto: coloque um percentual de 1 a 90 — ex.: 10 para 10% de desconto.";
+      $("cfg-cupom-percentual").focus(); return;
+    }
+  } else {
+    if(!/^[A-Z0-9]{3,20}$/.test(codigo)) codigo=estado.cupom.codigo;
+    if(isNaN(pct)||pct<=0||pct>90) pct=estado.cupom.percentual;
+  }
+  estado.cupom={ativo:cupomLigadoTemp, codigo:codigo, percentual:arredonda2(pct)};
+  erro.textContent="";
+  renderConfigExtras(); renderDestaque();
+  if(estado.cupom.ativo){
+    /* Salvo e ligado: o modal fica aberto já no texto do story, para
+       ela copiar e postar sem precisar reabrir. Fecha no ✕. */
+    previaCupom();
+    $("divulgacao-story").scrollIntoView({behavior:"smooth",block:"center"});
+    toast("Cupom "+codigo+" salvo e ligado: "+formatarPercentual(estado.cupom.percentual)+
+      "% de desconto, anunciado na loja e valendo no checkout a qualquer hora. "+
+      "Agora copie o texto abaixo e poste no story.");
+  } else {
+    fecharModalGenerico("modal-cupom","btn-cupom");
+    toast("Cupom desligado. O anúncio saiu da loja e ninguém consegue aplicar desconto até você ligar de novo.");
+  }
+});
+
+/* --- taxa de entrega --- */
+function previaEntrega(){
+  var taxa=lerPreco($("cfg-taxa-entrega").value);
+  var gratis=lerPreco($("cfg-entrega-gratis").value);
+  if($("cfg-taxa-entrega").value.trim()==="" || taxa<0){
+    $("previa-entrega").innerHTML="Preencha a taxa para ver como fica para a cliente.";
+    return;
+  }
+  if(taxa<=0){
+    $("previa-entrega").innerHTML="Entrega em casa <b>grátis para todo mundo</b>, em qualquer pedido. "+
+      "Retirar na loja também continua grátis.";
+    return;
+  }
+  $("previa-entrega").innerHTML="Quem escolher <b>entrega em casa</b> paga <b>"+reais(taxa)+"</b> a mais no checkout"+
+    (gratis>0
+      ? " — mas em pedidos a partir de <b>"+reais(gratis)+"</b> em peças, a entrega sai <b>grátis</b> "+
+        "(o site avisa a cliente quanto falta para chegar lá)."
+      : ".")+
+    " Retirar na loja continua grátis.";
+}
+function abrirModalEntrega(){
+  $("cfg-taxa-entrega").value=taxaTexto(estado.entregaConfig.taxa);
+  $("cfg-entrega-gratis").value=taxaTexto(estado.entregaConfig.gratisAcima);
+  $("erro-entrega").textContent="";
+  previaEntrega();
+  abrirModalGenerico("modal-entrega");
+}
+$("btn-entrega").addEventListener("click",abrirModalEntrega);
+$("btn-fechar-entrega").addEventListener("click",function(){fecharModalGenerico("modal-entrega","btn-entrega");});
+$("modal-entrega").addEventListener("click",function(e){
+  if(e.target===this) fecharModalGenerico("modal-entrega","btn-entrega");
+});
+["cfg-taxa-entrega","cfg-entrega-gratis"].forEach(function(id){
+  $(id).addEventListener("input",previaEntrega);
+});
+$("form-entrega").addEventListener("submit",function(e){
+  e.preventDefault();
+  var erro=$("erro-entrega");
+  if($("cfg-taxa-entrega").value.trim()===""){
+    erro.textContent="Coloque a taxa de entrega em reais — ex.: 10,00. Se a entrega for sempre grátis, coloque 0.";
+    $("cfg-taxa-entrega").focus(); return;
+  }
+  var taxa=lerPreco($("cfg-taxa-entrega").value);
+  var gratis=$("cfg-entrega-gratis").value.trim()==="" ? 0 : lerPreco($("cfg-entrega-gratis").value);
+  if(taxa<0||taxa>500){
+    erro.textContent="Taxa de entrega: coloque um valor em reais, ex.: 10,00 (ou 0 para entrega sempre grátis).";
+    $("cfg-taxa-entrega").focus(); return;
+  }
+  if(gratis<0||gratis>100000){
+    erro.textContent="Entrega grátis a partir de: coloque o valor do pedido, ex.: 200,00 — ou 0 se nunca for grátis.";
+    $("cfg-entrega-gratis").focus(); return;
+  }
+  estado.entregaConfig={taxa:arredonda2(taxa), gratisAcima:arredonda2(gratis)};
+  renderConfigExtras();
+  fecharModalGenerico("modal-entrega","btn-entrega");
+  toast(taxa<=0
+    ? "Entrega em casa grátis para todo mundo, a partir de agora."
+    : "Taxa de entrega atualizada: "+reais(taxa)+
+      (gratis>0 ? ", grátis em pedidos a partir de "+reais(gratis)+"." : "."));
+});
+
+/* --- relatório do dia --- */
+function abrirModalRelatorio(){
+  var rel=dadosRelatorioHoje();
+  var dataHoje=new Date().toLocaleDateString("pt-BR",
+    {weekday:"long",day:"numeric",month:"long"});
+  $("relatorio-corpo").innerHTML=
+    '<p class="ajuda" style="margin-top:0">'+esc(dataHoje.charAt(0).toUpperCase()+dataHoje.slice(1))+'</p>'+
+    '<div class="relatorio-numeros">'+
+      '<div class="numero"><b>'+reais(rel.total)+'</b><span>total vendido hoje</span></div>'+
+      '<div class="numero"><b>'+rel.pagos.length+'</b><span>'+(rel.pagos.length===1?"pedido pago":"pedidos pagos")+'</span></div>'+
+      '<div class="numero"><b>'+reais(rel.pixTotal)+'</b><span>no Pix · '+rel.pix.length+(rel.pix.length===1?" pedido":" pedidos")+'</span></div>'+
+      '<div class="numero"><b>'+reais(rel.cartaoTotal)+'</b><span>no cartão · '+rel.cartao.length+(rel.cartao.length===1?" pedido":" pedidos")+'</span></div>'+
+    '</div>'+
+    '<div class="relatorio-linhas">'+
+      '<div><span>Peças vendidas</span><b>'+rel.pecas+'</b></div>'+
+      '<div><span>Valor médio por pedido</span><b>'+reais(rel.ticket)+'</b></div>'+
+      '<div><span>Desconto de cupom dado hoje</span><b>'+reais(rel.descontoCupom)+'</b></div>'+
+      '<div><span>Taxas de entrega cobradas hoje</span><b>'+reais(rel.taxasEntrega)+'</b></div>'+
+      '<div><span>Reservas ativas agora (aguardando pagamento)</span><b>'+rel.reservasAtivas+'</b></div>'+
+    '</div>'+
+    (rel.pagos.length
+      ? '<p class="relatorio-nota">O total é o que as clientes pagaram, já com desconto de cupom e do Pix, '+
+        'taxa de entrega e juros do parcelamento quando houve. Na demonstração, os pedidos de exemplo de hoje entram na conta.</p>'
+      : '<p class="relatorio-nota">Nenhuma venda paga hoje ainda. Quando uma cliente pagar — na live ou fora dela — '+
+        'o relatório soma sozinho aqui.</p>')+
+    '<button type="button" class="btn-adicionar" id="btn-relatorio-ok">Fechar relatório</button>';
+  abrirModalGenerico("modal-relatorio");
+  $("btn-relatorio-ok").addEventListener("click",function(){
+    fecharModalGenerico("modal-relatorio","btn-relatorio");
+  });
+}
+$("btn-relatorio").addEventListener("click",abrirModalRelatorio);
+$("btn-fechar-relatorio").addEventListener("click",function(){fecharModalGenerico("modal-relatorio","btn-relatorio");});
+$("modal-relatorio").addEventListener("click",function(e){
+  if(e.target===this) fecharModalGenerico("modal-relatorio","btn-relatorio");
+});
+
+/* ---------- cadastro de peça nova (modal) ---------- */
+function abrirModalPeca(){
+  $("modal-peca").hidden=false;
+  document.body.style.overflow="hidden";
+  $("modal-peca").querySelector(".modal-caixa").scrollTop=0;
+  $("modal-peca").querySelector(".modal-caixa").focus({preventScroll:true});
+}
+function fecharModalPeca(){
+  if($("modal-peca").hidden) return;
+  $("modal-peca").hidden=true;
+  document.body.style.overflow="";
+  $("btn-nova-peca").focus({preventScroll:true});
+}
+$("btn-nova-peca").addEventListener("click",abrirModalPeca);
+$("btn-fechar-modal").addEventListener("click",fecharModalPeca);
+$("modal-peca").addEventListener("click",function(e){
+  if(e.target===this) fecharModalPeca();
+});
+var fotoNova=null;
+$("cad-foto").addEventListener("change",function(){
+  var arquivo=this.files && this.files[0];
+  var erro=$("erro-cadastro");
+  if(!arquivo) return;
+  if(arquivo.type.indexOf("image/")!==0){
+    erro.textContent="Esse arquivo não é uma foto. Escolha uma imagem da peça.";
+    this.value=""; return;
+  }
+  var leitor=new FileReader();
+  leitor.onload=function(){
+    fotoNova=leitor.result;
+    var preview=$("cad-preview");
+    preview.src=fotoNova; preview.hidden=false;
+    $("foto-campo").classList.add("com-foto");
+    erro.textContent="";
+  };
+  leitor.onerror=function(){
+    erro.textContent="Não deu para abrir essa foto. Tente outra imagem.";
+  };
+  leitor.readAsDataURL(arquivo);
+});
+$("cad-preview").addEventListener("error",function(){
+  if(!fotoNova) return;
+  fotoNova=null;
+  this.hidden=true;
+  $("foto-campo").classList.remove("com-foto");
+  $("erro-cadastro").textContent="Não deu para mostrar essa foto. Tente outra imagem (JPG ou PNG).";
+});
+/* Quantidade de cada tamanho no cadastro: um campinho por tamanho
+   marcado. 0 = esse tamanho já entra esgotado na loja. */
+var cadEstoqueVals={P:1,M:1,G:1};
+function renderCadEstoque(){
+  var sel=[];
+  $("cad-tamanhos").querySelectorAll("[data-cad-tam].sel").forEach(function(b){
+    sel.push(b.getAttribute("data-cad-tam"));
+  });
+  $("cad-estoque").innerHTML = sel.length
+    ? sel.map(function(t){
+        var v=cadEstoqueVals[t]==null ? 1 : cadEstoqueVals[t];
+        return '<label class="estoque-campo"><span>Tam. '+t+'</span>'+
+          '<input type="number" inputmode="numeric" min="0" max="999" data-cad-estoque="'+t+'" value="'+v+'"></label>';
+      }).join("")
+    : '<p class="ajuda">Marque pelo menos um tamanho aqui em cima para colocar a quantidade.</p>';
+  $("cad-estoque").querySelectorAll("[data-cad-estoque]").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      cadEstoqueVals[inp.getAttribute("data-cad-estoque")]=parseInt(inp.value,10);
+    });
+  });
+}
+$("cad-tamanhos").querySelectorAll("[data-cad-tam]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var ligado=b.classList.toggle("sel");
+    b.setAttribute("aria-pressed",String(ligado));
+    if(ligado && cadEstoqueVals[b.getAttribute("data-cad-tam")]==null)
+      cadEstoqueVals[b.getAttribute("data-cad-tam")]=1;
+    renderCadEstoque();
+  });
+});
+function limparTexto(s){return s.replace(/[<>"']/g,"").trim();}
+function lerPreco(s){
+  s=s.replace(/R\$/gi,"").replace(/\s/g,"");
+  if(s.indexOf(",")>=0) s=s.replace(/\./g,"").replace(",",".");
+  var v=parseFloat(s);
+  return isNaN(v) ? 0 : v;
+}
+$("form-cadastro").addEventListener("submit",function(e){
+  e.preventDefault();
+  var erro=$("erro-cadastro");
+  var nome=limparTexto($("cad-nome").value);
+  var codigo=limparTexto($("cad-codigo").value);
+  var preco=lerPreco($("cad-preco").value);
+  var tamanhos=[];
+  $("cad-tamanhos").querySelectorAll("[data-cad-tam].sel").forEach(function(b){
+    tamanhos.push(b.getAttribute("data-cad-tam"));
+  });
+
+  if(!fotoNova){ erro.textContent="Escolha a foto da peça — toque no quadro rosê aqui em cima."; $("foto-campo").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  if(nome.length<2){ erro.textContent="Coloque o nome da peça, do jeito que você fala na live."; $("cad-nome").focus(); return; }
+  if(preco<=0){ erro.textContent="Coloque o preço da peça, por exemplo 129,90."; $("cad-preco").focus(); return; }
+  if(!codigo){ erro.textContent="Coloque o código da peça — é ele que você fala na live para a cliente achar."; $("cad-codigo").focus(); return; }
+  var repetido=PRODUTOS.some(function(p){return p.codigo && p.codigo.toLowerCase()===codigo.toLowerCase();});
+  if(repetido){ erro.textContent="Já existe uma peça com o código "+codigo+". Confira o código e tente de novo."; $("cad-codigo").focus(); return; }
+  if(!tamanhos.length){ erro.textContent="Marque pelo menos um tamanho que você tem dessa peça."; return; }
+  var estoqueTamNovo={}, totalNovo=0;
+  tamanhos.forEach(function(t){
+    var q=parseInt(cadEstoqueVals[t],10);
+    if(isNaN(q)) q=0;
+    q=Math.max(0,Math.min(999,q));
+    estoqueTamNovo[t]=q; totalNovo+=q;
+  });
+  if(totalNovo<=0){
+    erro.textContent="Coloque a quantidade de pelo menos um tamanho — pode deixar 0 só no tamanho que já acabou.";
+    var primeiro=$("cad-estoque").querySelector("input");
+    if(primeiro) primeiro.focus();
+    return;
+  }
+
+  var novo={
+    id:"peca-"+Date.now(),
+    nome:nome, codigo:codigo, cat:$("cad-categoria").value, preco:preco,
+    img:blobUrl(fotoNova), alt:"Foto de "+nome,
+    desc:"Novidade que acabou de chegar na loja.",
+    tamanhos:tamanhos, estoqueTam:estoqueTamNovo, badge:"Novidade"
+  };
+  PRODUTOS.unshift(novo);
+  estado.tamanhosSel[novo.id]=tamanhos.filter(function(t){return estoqueTamNovo[t]>0;})[0]||tamanhos[0];
+  estado.filtro="Todas";
+
+  // limpa o formulário para cadastrar a próxima peça
+  fotoNova=null;
+  $("form-cadastro").reset();
+  cadEstoqueVals={P:1,M:1,G:1};
+  var preview=$("cad-preview"); preview.hidden=true; preview.removeAttribute("src");
+  $("foto-campo").classList.remove("com-foto");
+  $("cad-tamanhos").querySelectorAll("[data-cad-tam]").forEach(function(b){
+    var padrao=["P","M","G"].indexOf(b.getAttribute("data-cad-tam"))>=0;
+    b.classList.toggle("sel",padrao);
+    b.setAttribute("aria-pressed",String(padrao));
+  });
+  renderCadEstoque();
+  erro.textContent="";
+
+  renderDestaque(); renderFiltros(); renderGrade(); renderPainel();
+  fecharModalPeca();
+  toast(nome+" entrou na loja! Já aparece no card Produtos e dá para escolher ela no card Live.");
+});
+
+/* ---------- contagem regressiva das reservas ---------- */
+function mmss(ms){
+  if(ms<0) ms=0;
+  var s=Math.floor(ms/1000);
+  return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+}
+function atualizarContagens(){
+  var agora=Date.now(), mudou=false, vencidas=[];
+  estado.pedidos.forEach(function(x){
+    if(x.tipo==="reserva" && x.expiraEm<=agora){
+      x.tipo="expirada"; mudou=true; vencidas.push(x);
+      /* não pagou em 10 minutos: as peças voltam ao estoque sozinhas,
+         tamanho por tamanho, e a vitrine libera na hora */
+      if(!x.estoqueDevolvido){
+        devolverEstoque(itensDoPedido(x));
+        x.estoqueDevolvido=true;
+      }
+    }
+  });
+  if(vencidas.length){
+    renderDestaque(); renderGrade();
+    var v=vencidas[vencidas.length-1];
+    toast("Reserva #"+v.id+" venceu sem pagar: as peças voltaram para o estoque.");
+  }
+  document.querySelectorAll("[data-contagem]").forEach(function(el){
+    var ped=estado.pedidos.filter(function(x){return String(x.id)===el.getAttribute("data-contagem");})[0];
+    if(ped && ped.tipo==="reserva") el.textContent=mmss(ped.expiraEm-agora);
+  });
+  var grande=$("contagem-grande");
+  if(grande){
+    var alvo=Number(grande.getAttribute("data-expira"));
+    grande.textContent=mmss(alvo-agora);
+    if(alvo<=agora && !grande.getAttribute("data-fim")){
+      grande.setAttribute("data-fim","1");
+      var txt=$("contagem-texto"); if(txt) txt.textContent="O tempo da reserva acabou e a peça voltou para a vitrine. Se ainda quiser, é só reservar de novo.";
+    }
+  }
+  if(mudou && document.body.classList.contains("modo-painel")) renderPainel();
+}
+setInterval(atualizarContagens,1000);
+
+/* ---------- checkout ---------- */
+function abrirGaveta(titulo){
+  $("gaveta").setAttribute("tabindex","-1");
+  $("gaveta-titulo").textContent=titulo;
+  $("fundo").classList.add("aberto");
+  $("gaveta").classList.add("aberta");
+  $("gaveta").scrollTop=0;
+  try{$("gaveta").focus({preventScroll:true});}catch(e){}
+}
+function fecharGaveta(){
+  $("fundo").classList.remove("aberto");
+  $("gaveta").classList.remove("aberta");
+}
+$("btn-fechar").addEventListener("click",fecharGaveta);
+$("fundo").addEventListener("click",fecharGaveta);
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Escape") return;
+  if(!$("modal-peca").hidden) fecharModalPeca();
+  else if(!$("modal-parcelas").hidden) fecharModalParcelas();
+  else if(!$("modal-cupom").hidden) fecharModalGenerico("modal-cupom","btn-cupom");
+  else if(!$("modal-entrega").hidden) fecharModalGenerico("modal-entrega","btn-entrega");
+  else if(!$("modal-relatorio").hidden) fecharModalGenerico("modal-relatorio","btn-relatorio");
+  else fecharGaveta();
+});
+
+/* ---------- sacola ----------
+   A cliente junta várias peças (cada uma com seu tamanho) e paga uma
+   vez só. A sacola não segura estoque: a baixa acontece ao pagar ou
+   ao reservar; se algo esgotar no meio do caminho, a sacola avisa. */
+function sacolaQtdTotal(){
+  return estado.sacola.reduce(function(s,it){return s+it.qtd;},0);
+}
+function sacolaSubtotal(){
+  return estado.sacola.reduce(function(s,it){
+    var p=produto(it.produtoId);
+    return s+(p?p.preco*it.qtd:0);
+  },0);
+}
+function renderBarraSacola(){
+  var barra=$("barra-sacola");
+  if(!barra) return;
+  var n=sacolaQtdTotal();
+  var mostrar=n>0 && !document.body.classList.contains("modo-painel");
+  barra.hidden=!mostrar;
+  document.body.classList.toggle("com-sacola",mostrar);
+  if(mostrar){
+    $("barra-sacola-texto").innerHTML="Sacola · "+n+(n===1?" peça":" peças")+
+      " · <b>"+reais(sacolaSubtotal())+"</b>";
+  }
+}
+function adicionarSacola(produtoId){
+  var p=produto(produtoId);
+  if(!p) return;
+  sincronizarSelecao(p);
+  var tamanho=estado.tamanhosSel[p.id];
+  var disp=estoqueTam(p,tamanho);
+  if(disp<=0){
+    toast("O tamanho "+tamanho+" de "+p.nome+" está esgotado. Escolha outro tamanho.");
+    renderDestaque(); renderGrade();
+    return;
+  }
+  var existente=estado.sacola.filter(function(it){
+    return it.produtoId===p.id && it.tamanho===tamanho;
+  })[0];
+  var jaTem=existente?existente.qtd:0;
+  if(jaTem>=disp){
+    toast("Você já pôs na sacola tudo o que tem do tamanho "+tamanho+" ("+disp+").");
+    return;
+  }
+  if(existente) existente.qtd++;
+  else estado.sacola.push({produtoId:p.id, tamanho:tamanho, qtd:1});
+  renderBarraSacola();
+  toast(p.nome+" (tam. "+tamanho+") entrou na sacola. Continue escolhendo ou toque em Ver sacola.");
+}
+function sacolaComProblema(){
+  return estado.sacola.some(function(it){
+    var p=produto(it.produtoId);
+    return !p || it.qtd>estoqueTam(p,it.tamanho);
+  });
+}
+function abrirSacola(){
+  renderSacola();
+  abrirGaveta("Sua sacola");
+}
+function renderSacola(){
+  var corpo=$("gaveta-corpo");
+  if(!estado.sacola.length){
+    corpo.innerHTML='<div class="vazio">Sua sacola está vazia.<br>'+
+      'Toque em <b>+ Sacola</b> nas peças para juntar várias e pagar uma vez só.</div>'+
+      '<button type="button" class="btn-confirmar" id="sac-continuar">Continuar na loja</button>';
+    $("sac-continuar").addEventListener("click",fecharGaveta);
+    renderBarraSacola();
+    return;
+  }
+  var problema=sacolaComProblema();
+  var html=estado.sacola.map(function(it,i){
+    var p=produto(it.produtoId);
+    var disp=estoqueTam(p,it.tamanho);
+    var opcoes=p.tamanhos.map(function(t){
+      var esg=estoqueTam(p,t)<=0;
+      return '<option value="'+t+'"'+(t===it.tamanho?" selected":"")+(esg?" disabled":"")+'>'+
+        "Tam. "+t+(esg?" (esgotado)":"")+'</option>';
+    }).join("");
+    return '<div class="item-sacola"><img src="'+p.img+'" alt="">'+
+      '<div><b>'+esc(p.nome)+'</b><span class="unit">'+reais(p.preco)+' cada</span>'+
+      '<div class="linha-controles">'+
+        '<select data-sac-tamanho="'+i+'" aria-label="Tamanho de '+esc(p.nome)+'">'+opcoes+'</select>'+
+        '<span class="qtd"><button type="button" data-sac-menos="'+i+'" aria-label="Diminuir"'+(it.qtd<=1?" disabled":"")+'>−</button>'+
+        '<b>'+it.qtd+'</b>'+
+        '<button type="button" data-sac-mais="'+i+'" aria-label="Aumentar"'+(it.qtd>=disp?" disabled":"")+'>+</button></span>'+
+        '<button type="button" class="remover" data-sac-remover="'+i+'">Remover</button>'+
+        '<span class="total-item">'+reais(p.preco*it.qtd)+'</span>'+
+      '</div></div>'+
+      (disp<=0
+        ? '<div class="aviso-item">Este tamanho esgotou. Troque o tamanho ou remova a peça para continuar.</div>'
+        : it.qtd>disp
+          ? '<div class="aviso-item">Só restam '+disp+' neste tamanho. Diminua a quantidade para continuar.</div>'
+          : "")+
+      '</div>';
+  }).join("");
+  html+='<div class="totais"><div><span>Peças ('+sacolaQtdTotal()+')</span><span>'+
+      reais(sacolaSubtotal())+'</span></div></div>'+
+    '<p style="color:var(--suave);font-size:14.5px;line-height:1.55;margin:10px 0 0">'+
+      'Cupom da loja, desconto do Pix e taxa de entrega entram na próxima tela, '+
+      'e você paga tudo de uma vez só.'+
+      (estado.cupom.ativo ? ' <b style="color:var(--vinho)">Tem cupom da loja ativo: '+
+        esc(estado.cupom.codigo)+' ('+formatarPercentual(estado.cupom.percentual)+'% off).</b>' : "")+'</p>'+
+    '<button type="button" class="btn-confirmar" id="sac-finalizar"'+(problema?" disabled":"")+'>Finalizar compra</button>'+
+    '<button type="button" class="btn-reservar" id="sac-reservar" style="width:100%;margin-top:10px"'+(problema?" disabled":"")+'>Reservar tudo por 10 min</button>'+
+    '<button type="button" class="btn-editar-sacola" id="sac-continuar">Continuar comprando</button>';
+  corpo.innerHTML=html;
+  corpo.querySelectorAll("[data-sac-tamanho]").forEach(function(sel){
+    sel.addEventListener("change",function(){
+      var i=Number(sel.getAttribute("data-sac-tamanho"));
+      var it=estado.sacola[i];
+      var novoTam=sel.value;
+      var outro=estado.sacola.filter(function(x,j){
+        return j!==i && x.produtoId===it.produtoId && x.tamanho===novoTam;
+      })[0];
+      if(outro){
+        var p=produto(it.produtoId);
+        outro.qtd=Math.min(estoqueTam(p,novoTam),outro.qtd+it.qtd);
+        estado.sacola.splice(i,1);
+      } else it.tamanho=novoTam;
+      renderSacola(); renderBarraSacola();
+    });
+  });
+  corpo.querySelectorAll("[data-sac-menos]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var it=estado.sacola[Number(b.getAttribute("data-sac-menos"))];
+      if(it && it.qtd>1) it.qtd--;
+      renderSacola(); renderBarraSacola();
+    });
+  });
+  corpo.querySelectorAll("[data-sac-mais]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var it=estado.sacola[Number(b.getAttribute("data-sac-mais"))];
+      var p=it?produto(it.produtoId):null;
+      if(it && p && it.qtd<estoqueTam(p,it.tamanho)) it.qtd++;
+      renderSacola(); renderBarraSacola();
+    });
+  });
+  corpo.querySelectorAll("[data-sac-remover]").forEach(function(b){
+    b.addEventListener("click",function(){
+      estado.sacola.splice(Number(b.getAttribute("data-sac-remover")),1);
+      renderSacola(); renderBarraSacola();
+    });
+  });
+  $("sac-finalizar").addEventListener("click",function(){abrirCheckoutSacola("compra");});
+  $("sac-reservar").addEventListener("click",function(){abrirCheckoutSacola("reserva");});
+  $("sac-continuar").addEventListener("click",fecharGaveta);
+  renderBarraSacola();
+}
+$("btn-ver-sacola").addEventListener("click",abrirSacola);
+
+/* Conta única do checkout, valendo para 1 peça ou para a sacola toda:
+   peças − cupom da loja − desconto do Pix + taxa de entrega (grátis
+   a partir do valor que a lojista definiu) + juros do parcelamento. */
+function totalCompra(){
+  var c=estado.compra;
+  var subtotal=arredonda2(c.itens.reduce(function(s,it){
+    var p=produto(it.produtoId);
+    return s+(p?p.preco*it.qtd:0);
+  },0));
+  var qtdTotal=c.itens.reduce(function(s,it){return s+it.qtd;},0);
+  var descontoCupom=(c.modo==="compra" && c.cupom)
+    ? arredonda2(subtotal*c.cupom.percentual/100) : 0;
+  var aposCupom=arredonda2(subtotal-descontoCupom);
+  var desconto=(c.modo==="compra" && c.pagamento==="pix")
+    ? descontoPix(aposCupom) : 0;
+  var ent=estado.entregaConfig;
+  var frete=0, entregaGratis=false, faltaGratis=0;
+  if(c.entrega==="entrega"){
+    if(ent.taxa<=0 || (ent.gratisAcima>0 && aposCupom>=ent.gratisAcima)){
+      frete=0; entregaGratis=ent.taxa>0;
+    } else {
+      frete=ent.taxa;
+      if(ent.gratisAcima>0) faltaGratis=arredonda2(ent.gratisAcima-aposCupom);
+    }
+  }
+  var total=arredonda2(aposCupom-desconto+frete);
+  /* no cartão, o total final segue a regra de parcelamento da lojista */
+  var opcao=(c.modo==="compra" && c.pagamento==="cartao")
+    ? opcaoParcelamento(total,Math.min(c.parcelas,estado.parcelamento.maximo))
+    : null;
+  return {subtotal:subtotal, qtdTotal:qtdTotal, descontoCupom:descontoCupom,
+          desconto:desconto, frete:frete, entregaGratis:entregaGratis,
+          faltaGratis:faltaGratis, total:total,
+          opcao:opcao, juros:opcao?opcao.juros:0,
+          totalFinal:opcao?opcao.total:total};
+}
+
+function novaCompra(itens,modo,origemSacola){
+  var cfg=estado.parcelamento;
+  estado.compra={itens:itens, modo:modo, origemSacola:!!origemSacola,
+    entrega:"retirada", pagamento:"pix",
+    /* começa na maior opção sem juros que a lojista oferece */
+    parcelas:Math.max(1,Math.min(cfg.semJuros||1,cfg.maximo)),
+    cupom:null, cupomDigitado:"",
+    nome:"", whatsapp:"", endereco:"", complemento:"",
+    cartaoNum:"", cartaoNome:"", cartaoVal:"", cartaoCvv:""};
+}
+function abrirCheckout(produtoId, modo){
+  var p=produto(produtoId);
+  if(!p) return;
+  sincronizarSelecao(p);
+  if(estoqueTotal(p)<=0){
+    toast(p.nome+" está esgotado no momento.");
+    renderDestaque(); renderGrade();
+    return;
+  }
+  novaCompra([{produtoId:p.id, tamanho:estado.tamanhosSel[p.id], qtd:1}],modo,false);
+  renderCheckout();
+  abrirGaveta(modo==="reserva" ? "Reservar a peça" : "Finalizar compra");
+}
+function abrirCheckoutSacola(modo){
+  if(!estado.sacola.length) return;
+  if(sacolaComProblema()){
+    toast("Alguma peça da sacola esgotou ou passou do estoque. Ajuste a sacola para continuar.");
+    renderSacola();
+    return;
+  }
+  novaCompra(estado.sacola.map(function(it){
+    return {produtoId:it.produtoId, tamanho:it.tamanho, qtd:it.qtd};
+  }),modo,true);
+  renderCheckout();
+  abrirGaveta(modo==="reserva" ? "Reservar a sacola" : "Finalizar compra");
+}
+
+function htmlQR(){
+  var celulas="", semente=42;
+  function rnd(){ semente=(semente*1103515245+12345)%2147483648; return semente/2147483648; }
+  for(var y=0;y<21;y++) for(var x=0;x<21;x++){
+    var canto=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
+    var on;
+    if(canto){
+      var cx=x>13?x-14:x, cy=y>13?y-14:y;
+      on=(cx===0||cx===6||cy===0||cy===6||(cx>=2&&cx<=4&&cy>=2&&cy<=4));
+    } else on=rnd()>0.52;
+    celulas+='<i class="'+(on?"on":"")+'"></i>';
+  }
+  return celulas;
+}
+
+/* Sem login/cadastro: a cliente só informa nome e WhatsApp no checkout.
+   Validação simples — nome preenchido e telefone brasileiro com DDD
+   (10 ou 11 dígitos; celular de 11 começa com 9 depois do DDD). */
+function formatarWhats(valor){
+  var d=String(valor||"").replace(/\D/g,"");
+  if(d.length>11 && d.indexOf("55")===0) d=d.slice(2);
+  d=d.slice(0,11);
+  if(d.length<=2) return d.length ? "("+d : "";
+  if(d.length<=6) return "("+d.slice(0,2)+") "+d.slice(2);
+  if(d.length<=10) return "("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6);
+  return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7);
+}
+function whatsappValido(valor){
+  var d=String(valor||"").replace(/\D/g,"");
+  if(d.length>11 && d.indexOf("55")===0) d=d.slice(2);
+  if(d.length!==10 && d.length!==11) return false;
+  var ddd=Number(d.slice(0,2));
+  if(ddd<11 || ddd>99) return false;
+  if(d.length===11 && d.charAt(2)!=="9") return false;
+  return true;
+}
+function marcarInvalido(campo,invalido){
+  if(!campo) return;
+  campo.classList.toggle("invalido",!!invalido);
+  if(invalido) campo.setAttribute("aria-invalid","true");
+  else campo.removeAttribute("aria-invalid");
+}
+
+function renderCheckout(){
+  var c=estado.compra;
+  c.parcelas=Math.max(1,Math.min(c.parcelas,estado.parcelamento.maximo));
+  var unico=c.itens.length===1 && !c.origemSacola;
+  var html="";
+
+  if(unico){
+    var item=c.itens[0], p=produto(item.produtoId);
+    var disp=estoqueTam(p,item.tamanho);
+    if(item.qtd>disp) item.qtd=Math.max(1,disp);
+    html+=
+      '<div class="resumo"><img src="'+p.img+'" alt="'+p.alt+'">'+
+        '<div><b>'+p.nome+'</b><span>Tamanho '+item.tamanho+' · '+p.cat+'</span></div>'+
+        '<span class="preco">'+reais(p.preco)+'</span></div>'+
+      '<div class="rotulo">Quantidade</div>'+
+      '<div class="qtd"><button type="button" id="qtd-menos" aria-label="Diminuir quantidade">−</button>'+
+        '<b>'+item.qtd+'</b><button type="button" id="qtd-mais" aria-label="Aumentar quantidade">+</button>'+
+        '<span style="color:var(--suave);font-size:14px">'+disp+' no tamanho '+item.tamanho+'</span></div>'+
+      '<div class="rotulo">Tamanho</div>'+htmlTamanhos(p);
+  } else {
+    html+='<div class="itens-checkout">'+c.itens.map(function(it){
+      var p=produto(it.produtoId);
+      return '<div class="resumo"><img src="'+p.img+'" alt="">'+
+        '<div><b>'+esc(p.nome)+'</b><span>Tamanho '+esc(it.tamanho)+' · '+
+          (it.qtd>1?it.qtd+" peças":"1 peça")+' · '+reais(p.preco)+' cada</span></div>'+
+        '<span class="preco">'+reais(p.preco*it.qtd)+'</span></div>';
+    }).join("")+'</div>'+
+    '<button type="button" class="btn-editar-sacola" id="btn-editar-sacola">Editar a sacola (tamanhos e quantidades)</button>';
+  }
+
+  var t=totalCompra();
+  var ent=estado.entregaConfig;
+  var textoEntregaCasa = ent.taxa<=0
+    ? "na cidade · grátis"
+    : (c.entrega==="entrega" && t.frete===0)
+      ? "na cidade · grátis neste pedido"
+      : "na cidade · + "+reais(ent.taxa)+
+        (ent.gratisAcima>0 ? " · grátis a partir de "+reais(ent.gratisAcima) : "");
+  html+=
+    '<div class="dados-cliente">'+
+      '<div class="rotulo">Quem está '+(c.modo==="reserva"?"reservando":"comprando")+'?</div>'+
+      '<p class="sem-login"><b>Sem login e sem senha.</b> Só o nome e o WhatsApp, para a loja saber quem '+
+        (c.modo==="reserva"?"reservou":"comprou")+' e avisar você. Nada de cadastro ocupando espaço.</p>'+
+      '<div class="campo"><label for="nome">Seu nome <span class="obrigatorio" aria-hidden="true">*</span></label>'+
+        '<input id="nome" type="text" autocomplete="name" required aria-required="true" placeholder="Ex.: Maria Silva" value="'+esc(c.nome)+'"></div>'+
+      '<div class="campo"><label for="whats">Seu WhatsApp (com DDD) <span class="obrigatorio" aria-hidden="true">*</span></label>'+
+        '<input id="whats" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true" maxlength="16" placeholder="(18) 99999-9999" value="'+esc(c.whatsapp)+'"></div>'+
+    '</div>'+
+    '<div class="rotulo">Como você quer receber?</div>'+
+    '<div class="entrega">'+
+      '<button type="button" data-entrega="retirada" class="'+(c.entrega==="retirada"?"sel":"")+'">Retirar na loja<small>Rua Exemplo, 123 · Sua Cidade</small></button>'+
+      '<button type="button" data-entrega="entrega" class="'+(c.entrega==="entrega"?"sel":"")+'">Entrega em casa<small>'+textoEntregaCasa+'</small></button>'+
+    '</div>'+
+    (c.entrega==="entrega"
+      ? '<div class="campo"><label for="endereco">Endereço de entrega</label>'+
+          '<input id="endereco" type="text" autocomplete="street-address" placeholder="Rua, número e bairro" value="'+esc(c.endereco)+'"></div>'+
+        '<div class="campo"><label for="complemento">Complemento ou ponto de referência (se tiver)</label>'+
+          '<input id="complemento" type="text" placeholder="Ex.: casa dos fundos, perto da praça" value="'+esc(c.complemento)+'"></div>'
+      : "");
+
+  if(c.modo==="compra"){
+    var cfgParc=estado.parcelamento;
+    var resumoCartao = cfgParc.semJuros>=cfgParc.maximo || cfgParc.taxa<=0
+      ? "parcele em até "+cfgParc.maximo+"x sem juros"
+      : cfgParc.semJuros>=1
+        ? "até "+cfgParc.semJuros+"x sem juros · até "+cfgParc.maximo+"x no total"
+        : "parcele em até "+cfgParc.maximo+"x com juros";
+    html+='<div class="cupom-box">'+
+      '<div class="rotulo">Cupom da loja</div>'+
+      (c.cupom
+        ? '<div class="cupom-aplicado"><span>✓ Cupom <b>'+esc(c.cupom.codigo)+'</b> aplicado: '+
+            formatarPercentual(c.cupom.percentual)+'% de desconto (− '+reais(t.descontoCupom)+')</span>'+
+            '<button type="button" id="btn-remover-cupom">Remover</button></div>'
+        : '<div class="cupom-linha"><input id="cupom-codigo" type="text" autocomplete="off" '+
+            'placeholder="Código do cupom (do story ou da live)" value="'+esc(c.cupomDigitado)+'">'+
+            '<button type="button" id="btn-aplicar-cupom">Aplicar</button></div>'+
+          '<div class="cupom-erro" id="cupom-erro" role="alert"></div>')+
+      '</div>';
+    html+='<div class="rotulo">Pagamento</div>'+
+      '<div class="pagamento">'+
+        '<button type="button" data-pag="pix" class="'+(c.pagamento==="pix"?"sel":"")+'">Pix<small>5% de desconto, cai na hora</small></button>'+
+        '<button type="button" data-pag="cartao" class="'+(c.pagamento==="cartao"?"sel":"")+'">Cartão de crédito<small>'+resumoCartao+'</small></button>'+
+      '</div>';
+    if(c.pagamento==="pix"){
+      html+='<div class="pix-caixa"><div id="qr" aria-hidden="true">'+htmlQR()+'</div>'+
+        '<p style="margin:0 0 10px;color:#5d3a40">Aponte a câmera do banco para o código<br>ou use o Pix copia e cola:</p>'+
+        '<div class="codigo-pix" id="codigo-pix">00020126580014BR.GOV.BCB.PIX0136loja-demo-'+c.itens[0].produtoId+'-'+t.total.toFixed(2)+'5204000053039865802BR5913LOJA EXEMPLO6009SUA CIDADE62070503***6304DEMO</div>'+
+        '<button type="button" class="btn-copiar" id="btn-copiar-pix">Copiar código Pix</button></div>';
+    } else {
+      var opcoes="";
+      for(var n=1;n<=cfgParc.maximo;n++){
+        opcoes+='<option value="'+n+'" '+(c.parcelas===n?"selected":"")+'>'+
+          textoOpcao(t.total,n)+'</option>';
+      }
+      var escolhida=t.opcao;
+      var resumoEscolha = escolhida.comJuros
+        ? '<b>'+escolhida.n+'x de '+reais(escolhida.parcela)+' com juros</b><br>'+
+          'Total no cartão: <b>'+reais(escolhida.total)+'</b> — são '+reais(escolhida.juros)+
+          ' de juros ('+taxaTexto(cfgParc.taxa)+'% ao mês) sobre '+reais(t.total)+'.'
+        : '<b class="sem-juros">'+escolhida.n+'x de '+reais(escolhida.parcela)+' sem juros</b><br>'+
+          'Total no cartão: <b>'+reais(escolhida.total)+'</b> — sem nenhum juros.';
+      html+='<div class="campo"><label for="cartao-num">Número do cartão</label>'+
+          '<input id="cartao-num" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="4242 4242 4242 4242" maxlength="19" value="'+esc(c.cartaoNum)+'"></div>'+
+        '<div class="campo"><label for="cartao-nome">Nome impresso no cartão</label>'+
+          '<input id="cartao-nome" type="text" autocomplete="cc-name" placeholder="Como está no cartão" value="'+esc(c.cartaoNome)+'"></div>'+
+        '<div class="dupla"><div class="campo"><label for="cartao-val">Validade</label>'+
+          '<input id="cartao-val" type="text" inputmode="numeric" placeholder="MM/AA" maxlength="5" value="'+esc(c.cartaoVal)+'"></div>'+
+        '<div class="campo"><label for="cartao-cvv">CVV</label>'+
+          '<input id="cartao-cvv" type="text" inputmode="numeric" placeholder="123" maxlength="4" value="'+esc(c.cartaoCvv)+'"></div></div>'+
+        '<div class="campo"><label for="parcelas">Parcelas</label><select id="parcelas">'+opcoes+'</select></div>'+
+        '<div class="resumo-parcelas" aria-live="polite">'+resumoEscolha+'</div>';
+    }
+  } else {
+    html+='<div class="aviso-demo" style="background:var(--rose);color:#5d3a40">'+
+      (c.itens.length>1||t.qtdTotal>1 ? "As peças ficam guardadas" : "A peça fica guardada")+
+      ' no seu nome por <b>10 minutos</b>, fora do estoque. '+
+      'Nesse tempo você paga pelo Pix ou cartão — se passar, '+
+      (t.qtdTotal>1 ? "elas voltam" : "ela volta")+
+      ' para a vitrine e outra cliente pode levar.</div>';
+  }
+
+  html+='<div class="totais">'+
+      '<div><span>Peças ('+t.qtdTotal+')</span><span>'+reais(t.subtotal)+'</span></div>'+
+      (t.descontoCupom?'<div><span>Cupom '+esc(c.cupom.codigo)+' ('+formatarPercentual(c.cupom.percentual)+'%)</span><span>− '+reais(t.descontoCupom)+'</span></div>':"")+
+      (t.desconto?'<div><span>Desconto no Pix (5%)</span><span>− '+reais(t.desconto)+'</span></div>':"")+
+      '<div><span>'+(c.entrega==="entrega"?"Entrega em casa":"Retirada na loja")+'</span><span>'+
+        (t.frete?reais(t.frete):"Grátis")+'</span></div>'+
+      (c.entrega==="entrega" && t.faltaGratis>0
+        ? '<div class="falta-gratis"><span>Faltam '+reais(t.faltaGratis)+' em peças para a entrega sair grátis.</span></div>'
+        : "")+
+      (t.juros>0
+        ? '<div><span>Juros do parcelamento ('+t.opcao.n+'x)</span><span>+ '+reais(t.juros)+'</span></div>'
+        : "")+
+      '<div class="total"><span>Total</span><span>'+reais(t.totalFinal)+'</span></div></div>'+
+    '<div class="erro" id="erro"></div>'+
+    '<button type="button" class="btn-confirmar" id="btn-confirmar">'+
+      (c.modo==="reserva"
+        ? (t.qtdTotal>1 ? "Reservar tudo por 10 minutos" : "Reservar por 10 minutos")
+        : c.pagamento==="pix" ? "Já paguei no Pix — confirmar"
+        : "Pagar "+reais(t.totalFinal)+" em "+t.opcao.n+"x de "+reais(t.opcao.parcela))+'</button>'+
+    '<div class="aviso-demo"><b>Demonstração:</b> nenhum valor é cobrado aqui e nenhum dado sai desta tela. '+
+      'Na loja de verdade, o pagamento passa pela empresa de pagamentos da loja (ex.: Mercado Pago), direto na conta da loja.</div>';
+
+  $("gaveta-corpo").innerHTML=html;
+
+  function guardar(){
+    var n=$("nome"), w=$("whats"), e=$("endereco"), comp=$("complemento");
+    if(n) c.nome=n.value; if(w) c.whatsapp=w.value;
+    if(e) c.endereco=e.value; if(comp) c.complemento=comp.value;
+    var cup=$("cupom-codigo");
+    if(cup) c.cupomDigitado=cup.value;
+    /* os dados do cartão também sobrevivem à troca de parcelas/quantidade */
+    var cn=$("cartao-num"), cno=$("cartao-nome"), cv=$("cartao-val"), cc=$("cartao-cvv");
+    if(cn) c.cartaoNum=cn.value; if(cno) c.cartaoNome=cno.value;
+    if(cv) c.cartaoVal=cv.value; if(cc) c.cartaoCvv=cc.value;
+  }
+  var campoNome=$("nome"), campoWhats=$("whats");
+  if(campoNome) campoNome.addEventListener("input",function(){
+    c.nome=campoNome.value;
+    if(campoNome.value.trim().length>=2) marcarInvalido(campoNome,false);
+  });
+  if(campoWhats) campoWhats.addEventListener("input",function(){
+    campoWhats.value=formatarWhats(campoWhats.value);
+    c.whatsapp=campoWhats.value;
+    if(whatsappValido(campoWhats.value)) marcarInvalido(campoWhats,false);
+  });
+  if(unico){
+    var pUnico=produto(c.itens[0].produtoId);
+    ligarTamanhos($("gaveta-corpo"));
+    // trocar tamanho dentro da gaveta não pode fechar a gaveta: re-renderiza só ela
+    $("gaveta-corpo").querySelectorAll("[data-tam]").forEach(function(b){
+      b.addEventListener("click",function(){
+        guardar();
+        c.itens[0].tamanho=estado.tamanhosSel[pUnico.id];
+        var d=estoqueTam(pUnico,c.itens[0].tamanho);
+        if(c.itens[0].qtd>d) c.itens[0].qtd=Math.max(1,d);
+        setTimeout(renderCheckout,0);
+      });
+    });
+    $("qtd-menos").addEventListener("click",function(){
+      guardar(); if(c.itens[0].qtd>1)c.itens[0].qtd--; renderCheckout();
+    });
+    $("qtd-mais").addEventListener("click",function(){
+      guardar();
+      var d=estoqueTam(pUnico,c.itens[0].tamanho);
+      if(c.itens[0].qtd<d)c.itens[0].qtd++;
+      else toast("Só restam "+d+" no tamanho "+c.itens[0].tamanho+".");
+      renderCheckout();
+    });
+  }
+  var editarSacola=$("btn-editar-sacola");
+  if(editarSacola) editarSacola.addEventListener("click",function(){
+    guardar();
+    $("gaveta-titulo").textContent="Sua sacola";
+    renderSacola();
+  });
+  $("gaveta-corpo").querySelectorAll("[data-entrega]").forEach(function(b){
+    b.addEventListener("click",function(){guardar(); c.entrega=b.getAttribute("data-entrega"); renderCheckout();});
+  });
+  $("gaveta-corpo").querySelectorAll("[data-pag]").forEach(function(b){
+    b.addEventListener("click",function(){guardar(); c.pagamento=b.getAttribute("data-pag"); renderCheckout();});
+  });
+  var aplicarCupom=$("btn-aplicar-cupom");
+  if(aplicarCupom) aplicarCupom.addEventListener("click",function(){
+    guardar();
+    var codigo=(c.cupomDigitado||"").trim().toUpperCase();
+    var erroCupom=$("cupom-erro");
+    if(!codigo){
+      erroCupom.textContent="Digite o código do cupom — o do story ou o que ela falou na live.";
+      $("cupom-codigo").focus(); return;
+    }
+    if(!estado.cupom.ativo){
+      erroCupom.textContent="Nenhum cupom está ativo no momento. Fique de olho nos stories e nas lives para o próximo.";
+      return;
+    }
+    if(codigo!==estado.cupom.codigo.toUpperCase()){
+      erroCupom.textContent="Cupom "+codigo+" não encontrado. Confira o código do story ou da live e tente de novo.";
+      $("cupom-codigo").focus(); return;
+    }
+    c.cupom={codigo:estado.cupom.codigo, percentual:estado.cupom.percentual};
+    renderCheckout();
+    toast("Cupom "+c.cupom.codigo+" aplicado: "+formatarPercentual(c.cupom.percentual)+"% de desconto nas peças.");
+  });
+  var removerCupom=$("btn-remover-cupom");
+  if(removerCupom) removerCupom.addEventListener("click",function(){
+    guardar(); c.cupom=null; renderCheckout();
+  });
+  var copiar=$("btn-copiar-pix");
+  if(copiar) copiar.addEventListener("click",function(){
+    var codigo=$("codigo-pix").textContent;
+    copiarTexto(codigo,function(){toast("Código Pix copiado.");},
+      function(){toast("Não deu para copiar — selecione o código na tela.");});
+  });
+  var num=$("cartao-num");
+  if(num) num.addEventListener("input",function(){
+    var d=num.value.replace(/\D/g,"").slice(0,16);
+    num.value=d.replace(/(.{4})/g,"$1 ").trim();
+  });
+  var val=$("cartao-val");
+  if(val) val.addEventListener("input",function(){
+    var d=val.value.replace(/\D/g,"").slice(0,4);
+    val.value=d.length>2 ? d.slice(0,2)+"/"+d.slice(2) : d;
+  });
+  var parc=$("parcelas");
+  if(parc) parc.addEventListener("change",function(){
+    guardar();
+    c.parcelas=Number(parc.value);
+    renderCheckout(); /* recalcula parcela, juros e total na hora */
+  });
+  $("btn-confirmar").addEventListener("click",function(){guardar(); confirmar();});
+}
+
+function confirmar(){
+  var c=estado.compra, t=totalCompra();
+  var erro=$("erro");
+  c.nome=c.nome.trim().replace(/\s+/g," ");
+  c.whatsapp=formatarWhats(c.whatsapp);
+  if(c.nome.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g,"").length<2){
+    erro.textContent="Preencha o seu nome — é assim que a loja sabe quem comprou. Não precisa de login nem senha.";
+    marcarInvalido($("nome"),true); $("nome").focus(); return;
+  }
+  marcarInvalido($("nome"),false);
+  if(!whatsappValido(c.whatsapp)){
+    erro.textContent="Confira o WhatsApp: coloque o DDD e o número completo, ex.: (18) 99999-9999. É por ele que a loja avisa você.";
+    var campoW=$("whats"); if(campoW) campoW.value=c.whatsapp;
+    marcarInvalido(campoW,true); if(campoW) campoW.focus(); return;
+  }
+  marcarInvalido($("whats"),false);
+  if(c.entrega==="entrega" && c.endereco.trim().length<8){
+    erro.textContent="Para entregar em casa, coloque o endereço completo: rua, número e bairro.";
+    var campoEnd=$("endereco"); if(campoEnd) campoEnd.focus();
+    return;
+  }
+  if(c.modo==="compra" && c.pagamento==="cartao"){
+    var digitos=($("cartao-num").value||"").replace(/\D/g,"");
+    if(digitos.length<16){ erro.textContent="Confira o número do cartão: faltam dígitos. (Na demonstração, pode usar 4242 4242 4242 4242.)"; $("cartao-num").focus(); return; }
+    var vp=($("cartao-val").value||"").split("/"), vmes=Number(vp[0]), vano=2000+Number(vp[1]), agoraV=new Date();
+    if(($("cartao-val").value||"").length<5 || !(vmes>=1&&vmes<=12) ||
+       vano<agoraV.getFullYear() || (vano===agoraV.getFullYear() && vmes<agoraV.getMonth()+1)){
+      erro.textContent="Confira a validade do cartão (MM/AA): o mês vai de 01 a 12 e o cartão não pode estar vencido."; $("cartao-val").focus(); return; }
+    if(($("cartao-cvv").value||"").replace(/\D/g,"").length<3){ erro.textContent="Coloque o CVV, os 3 números atrás do cartão."; $("cartao-cvv").focus(); return; }
+  }
+  /* estoque por tamanho conferido na hora de fechar: se alguma peça
+     esgotou enquanto a cliente preenchia, nada é cobrado nem reservado */
+  var semEstoque=c.itens.filter(function(it){
+    var p=produto(it.produtoId);
+    return !p || it.qtd>estoqueTam(p,it.tamanho);
+  });
+  if(semEstoque.length){
+    var nomes=semEstoque.map(function(it){
+      var p=produto(it.produtoId);
+      return (p?p.nome:"Peça")+" (tam. "+it.tamanho+")";
+    }).join(", ");
+    erro.textContent="Ops: "+nomes+" esgotou agora há pouco. Ajuste a sacola ou escolha outro tamanho.";
+    renderDestaque(); renderGrade();
+    return;
+  }
+  var btn=$("btn-confirmar");
+  btn.disabled=true; btn.textContent="Confirmando…";
+  setTimeout(function(){
+    var naLive=estado.liveLigada && c.itens.some(function(it){
+      return it.produtoId===estado.destaqueId;
+    });
+    var pagamentoDetalhe;
+    if(c.modo==="reserva"){
+      pagamentoDetalhe="Aguardando pagamento (reserva de 10 minutos)";
+    } else if(c.pagamento==="pix"){
+      pagamentoDetalhe="Pix"+(t.desconto?" · 5% de desconto aplicado":"");
+    } else {
+      /* a opção escolhida vai escrita no pedido, do jeito que a cliente viu */
+      pagamentoDetalhe="Cartão de crédito · "+textoOpcao(t.total,c.parcelas);
+    }
+    var enderecoCompleto=c.entrega==="entrega"
+      ? c.endereco.trim()+(c.complemento.trim()?" · "+c.complemento.trim():"") : "";
+    var itensPedido=c.itens.map(function(it){
+      var p=produto(it.produtoId);
+      return {produtoId:p.id, nome:p.nome, codigo:p.codigo||"",
+              tamanho:it.tamanho, qtd:it.qtd, precoUnit:p.preco};
+    });
+    var pedido={id:estado.proximoPedido++, cliente:c.nome.trim(), whatsapp:c.whatsapp.trim(),
+      produtoId:itensPedido[0].produtoId, tamanho:itensPedido[0].tamanho,
+      qtd:t.qtdTotal, itens:itensPedido,
+      subtotal:t.subtotal, descontoCupom:t.descontoCupom,
+      cupom:(c.modo==="compra" && c.cupom) ? {codigo:c.cupom.codigo, percentual:c.cupom.percentual} : null,
+      descontoPix:t.desconto, taxaEntrega:t.frete, juros:t.juros,
+      /* no cartão com juros, o valor do pedido é o total que a cliente paga */
+      valor:t.totalFinal,
+      tipo:c.modo==="reserva"?"reserva":"pago",
+      pagamento:c.modo==="reserva"?"Reserva":(c.pagamento==="pix"?"Pix":"Cartão "+c.parcelas+"x"),
+      pagamentoTipo:c.modo==="reserva"?"reserva":c.pagamento,
+      pagamentoDetalhe:pagamentoDetalhe,
+      entrega:c.entrega==="entrega"?"Entregar em casa":"Retirar na loja",
+      entregaTipo:c.entrega, endereco:enderecoCompleto, entregue:false,
+      origem:(c.modo==="reserva"?"Reservado ":"Comprado ")+(naLive?"na live":"na loja (fora da live)"),
+      criadoEm:Date.now(), visto:false,
+      expiraEm:Date.now()+10*60*1000};
+    estado.pedidos.push(pedido);
+    /* pagar baixa o estoque; reservar também segura as peças por
+       10 minutos — se vencer sem pagar, elas voltam sozinhas */
+    baixarEstoque(c.itens);
+    if(c.origemSacola) estado.sacola=[];
+    renderDestaque(); renderGrade(); renderPainel(); renderBarraSacola();
+    sinoPedido();
+    renderSucesso(pedido);
+  },700);
+}
+
+function renderSucesso(pedido){
+  var reserva=pedido.tipo==="reserva";
+  var listaItens=itensDoPedido(pedido).map(function(it){
+    var p=produto(it.produtoId);
+    var nome=it.nome||(p?p.nome:"Peça");
+    return '<b>'+esc(nome)+'</b> (tamanho '+esc(it.tamanho)+
+      (it.qtd>1?", "+it.qtd+" peças":"")+')';
+  }).join("<br>");
+  var linhasValores="";
+  if(pedido.cupom) linhasValores+='<br>Cupom <b>'+esc(pedido.cupom.codigo)+'</b> ('+
+    formatarPercentual(pedido.cupom.percentual)+'%): − '+reais(pedido.descontoCupom||0);
+  if(pedido.entregaTipo==="entrega") linhasValores+='<br>Taxa de entrega: '+
+    (pedido.taxaEntrega>0 ? reais(pedido.taxaEntrega) : "<b>grátis neste pedido</b>");
+  $("gaveta-titulo").textContent=reserva ? "Reserva feita" : "Pedido confirmado";
+  $("gaveta-corpo").innerHTML=
+    '<div class="sucesso"><div class="circulo">✓</div>'+
+    '<h3>'+(reserva ? "Guardamos para você, "+esc(pedido.cliente.split(" ")[0])+"!" : "Obrigada, "+esc(pedido.cliente.split(" ")[0])+"!")+'</h3>'+
+    (reserva
+      ? '<p>'+listaItens+'<br>está no seu nome, fora do estoque. '+
+        'Pague <b>'+reais(pedido.valor)+'</b> em até 10 minutos para garantir — '+
+        'depois disso as peças voltam para a vitrine sozinhas.'+linhasValores+'</p>'+
+        '<div class="contagem" id="contagem-grande" data-expira="'+pedido.expiraEm+'">10:00</div>'+
+        '<p id="contagem-texto" style="margin-top:0">tempo restante da reserva</p>'
+      : '<p>Pedido <b>#'+pedido.id+'</b> confirmado:<br>'+listaItens+'<br>'+
+        '<b>'+reais(pedido.valor)+'</b> — '+esc(pedido.pagamentoDetalhe)+'.'+linhasValores+'<br>'+
+        (pedido.entregaTipo==="entrega"
+          ? 'Vamos entregar em casa, em: <b>'+esc(pedido.endereco)+'</b>. A loja avisa no seu WhatsApp quando sair para entrega.'
+          : 'É só <b>retirar na loja</b>. A loja avisa no seu WhatsApp quando estiver pronto.')+'</p>')+
+    '<p style="margin-top:-6px">Pedido no nome de <b>'+esc(pedido.cliente)+'</b> · avisos no WhatsApp <b>'+esc(pedido.whatsapp)+'</b>.</p>'+
+    '<div class="aviso-demo" style="text-align:left"><b>Demonstração:</b> nada foi cobrado. '+
+      'Repare: já tocou o aviso e o pedido entrou destacado no <b>Painel da lojista</b>'+
+      (reserva ? ', com peças, tamanhos e seu contato — e o estoque já baixou.'
+               : ' e na lista <b>Compras a entregar</b>, com peças, tamanhos, pagamento, valor, seu contato e '+
+                 (pedido.entregaTipo==="entrega" ? 'o endereço de entrega.' : 'a retirada na loja.'))+'</div>'+
+    '<button type="button" class="btn-confirmar" id="btn-ver-painel">Ver no painel da lojista</button>'+
+    '<button type="button" class="btn-reservar" id="btn-continuar" style="width:100%;margin-top:10px">Continuar na loja</button>'+
+    '</div>';
+  atualizarContagens();
+  $("btn-ver-painel").addEventListener("click",function(){fecharGaveta(); mostrarPainel(true);});
+  $("btn-continuar").addEventListener("click",fecharGaveta);
+}
+
+/* ---------- início ---------- */
+renderDestaque();
+renderFiltros();
+renderGrade();
+renderPainel();
+renderBarraSacola();
+renderCadEstoque();
+</script>
+</body>
+</html>
